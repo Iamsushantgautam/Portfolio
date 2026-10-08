@@ -85,10 +85,10 @@
   ],
   "experiences": [
     {
-      "number": "01",
+      "number": "02",
       "title": "Web Specialist Intern",
       "company": "GrrowEzy, Remote, Bengaluru",
-      "period": "Nov 2025 - Present",
+      "period": "Nov 2025 - Oct 2026",
       "description": "Developed full-stack web applications using React.js, Node.js, Express.js, Laravel, PHP, MongoDB, and MySQL. Custom Shopify setups, branding assets, and UI/UX optimization for e-commerce.",
       "summary": [
         "   Developed full-stack web applications using React.js, Node.js, Express.js, Laravel, PHP, MongoDB, and MySQL.",
@@ -105,20 +105,7 @@
       ]
     },
     {
-      "number": "02",
-      "title": "Content and Ecommerce Management",
-      "company": "DRS Gems and Jewels Private Limited, Lucknow",
-      "period": "Oct 2025 - Nov 2025",
-      "description": "Managed extensive Shopify product listings and optimized product pages for search visibility and conversion.",
-      "summary": [
-        "Managed 200+ Shopify product listings including inventory updates and pricing accuracy",
-        "Optimized product pages using SEO techniques to improve search visibility",
-        "Created high-converting product visuals and marketing assets",
-        "Supported daily ecommerce operations and performance tracking"
-      ]
-    },
-    {
-      "number": "03",
+      "number": "01",
       "title": "Shopify Web Development Intern",
       "company": "Digital Heroes, Lucknow",
       "period": "Jul 2025 - Sep 2025",
