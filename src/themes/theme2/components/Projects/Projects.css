@@ -32,6 +32,11 @@
   padding: 44px 48px;
 }
 
+.theme2-utility-list {
+  display: grid;
+  gap: 24px;
+}
+
 /* Common Section Headers & Eyebrows */
 .theme2-projects-header,
 .theme2-shopify-header {
@@ -593,4 +598,3 @@
     gap: 12px;
   }
 }
-

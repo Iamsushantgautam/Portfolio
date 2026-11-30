@@ -9,6 +9,7 @@ import CustomCursor from './components/CustomCursor'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
 import FiverrSection from './components/FiverrSection'
+import ShopifyProjects from './components/ShopifyProjects'
 
 // ─── Lazy (below-the-fold, code-split for faster initial load) ────────────────
 const AboutSection = lazy(() => import('./components/AboutSection'))
@@ -57,6 +58,7 @@ export default function MainTheme() {
     const lenis = new Lenis({
       // Easing: smooth cubic out — feels natural on all devices
       easing: (t) => 1 - Math.pow(1 - t, 4),
+      anchors: true,
 
       // Desktop: long luxurious deceleration; mobile: snappier
       duration: isMobile ? 0.9 : isTablet ? 1.1 : 1.6,
@@ -66,10 +68,10 @@ export default function MainTheme() {
       syncTouchLerp: 0.06,             // silky touch interpolation
       touchInertiaMultiplier: 25,      // natural inertia throw on touch
 
-      wheelMultiplier: 0.85,           // desktop wheel — controlled deceleration
+      wheelMultiplier: 0.75,           // desktop wheel — controlled deceleration
       touchMultiplier: isMobile ? 1.0 : 1.6,  // let native touch breathe on phones
 
-      lerp: isMobile ? 0.12 : 0.07,   // faster interpolation on mobile
+      lerp: isMobile ? 0.1 : 0.08,   // smooth interpolation without excessive scroll lag
       infinite: false,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
@@ -124,12 +126,16 @@ export default function MainTheme() {
       </Suspense>
 
       <Suspense fallback={<SectionLoader />}>
-        <UtilityToolsSection />
+        <ShopifyProjects />
       </Suspense>
 
       <Suspense fallback={<SectionLoader />}>
-        <FiverrSection />
+        <UtilityToolsSection />
       </Suspense>
+
+      {/* <Suspense fallback={<SectionLoader />}>
+        <FiverrSection />
+      </Suspense> */}
 
       <Suspense fallback={<SectionLoader />}>
         <ContactSection />

@@ -28,6 +28,7 @@ import store3Img from '../../assets/shopify-store/store3-full.png'
 import store4Img from '../../assets/shopify-store/store4-full.png'
 
 import scraperImg from '../../assets/utility-tools/witcraper.png'
+import witpinImg from '../../assets/utility-tools/witpin.webp'
 
 const imgMap = {
   '/assets/Projects/pawpertio.png': pawpertioImg,
@@ -39,6 +40,7 @@ const imgMap = {
   '/assets/shopify-store/store3-full.png': store3Img,
   '/assets/shopify-store/store4-full.png': store4Img,
   '/assets/utility-tools/witcraper.png': scraperImg,
+  '/assets/utility-tools/witpin.webp': witpinImg,
 }
 
 // Category icons map
@@ -55,6 +57,11 @@ const categoryIconMap = {
 
 export default function Theme1() {
   const { personalInfo, education, experiences, projects, mernProjects, shopifyProjects, skills, utilityTools, trainings } = portfolioData
+  const utilityToolsList = Array.isArray(utilityTools)
+    ? utilityTools
+    : utilityTools
+      ? [utilityTools]
+      : []
 
   // State (Light mode default)
   const [isDarkTheme, setIsDarkTheme] = useState(() => {
@@ -104,18 +111,18 @@ export default function Theme1() {
       active: p.active,
       status: p.status
     })),
-    ...(utilityTools && isProjectActive(utilityTools) ? [{
-      title: utilityTools.title,
-      subtitle: utilityTools.subtitle,
-      description: utilityTools.points ? utilityTools.points.join(' ') : utilityTools.title,
-      tech: utilityTools.tech,
-      live: utilityTools.live,
-      github: utilityTools.github,
-      img: imgMap[utilityTools.img] || utilityTools.img || scraperImg,
+    ...utilityToolsList.filter(isProjectActive).map((tool) => ({
+      title: tool.title,
+      subtitle: tool.subtitle,
+      description: tool.points ? tool.points.join(' ') : tool.title,
+      tech: tool.tech,
+      live: tool.live,
+      github: tool.github,
+      img: imgMap[tool.img] || tool.img || scraperImg,
       type: 'Utility Tool',
-      active: utilityTools.active,
-      status: utilityTools.status
-    }] : [])
+      active: tool.active,
+      status: tool.status
+    }))
   ]
 
   // Trainings list dynamically from portfolio.json
@@ -301,7 +308,7 @@ export default function Theme1() {
           handlePrevProject={handlePrevProject}
           handleNextProject={handleNextProject}
         />
-        <FiverrSection />
+        {/* <FiverrSection /> */}
         <ContactSection
           personalInfo={personalInfo}
           formState={formState}

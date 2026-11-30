@@ -154,6 +154,10 @@
   position: relative;
 }
 
+.about-block-background {
+  grid-column: 1 / -1;
+}
+
 .about-label {
   font-family: 'Outfit', sans-serif;
   color: var(--accent);

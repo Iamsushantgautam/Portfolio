@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion as Motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import myImg from '../../../assets/me3.svg'
 import '../styles/AboutSection.css'
@@ -19,9 +19,9 @@ function ScrollReveal({ children, className, direction = 'up', offset = ["0 1.1"
   const x = useTransform(scrollYProgress, [0, 1], xOffset)
 
   return (
-    <motion.div ref={ref} className={className} style={{ opacity, y, x }}>
+    <Motion.div ref={ref} className={className} style={{ opacity, y, x }}>
       {children}
-    </motion.div>
+    </Motion.div>
   )
 }
 
@@ -46,14 +46,14 @@ function AboutSection() {
     <section className="about-section" ref={containerRef}>
       {/* Giant Background Text */}
       <div className="about-bg-text-container">
-        <motion.span className="about-bg-text" style={{ x: xLeft }}>
+        <Motion.span className="about-bg-text" style={{ x: xLeft }}>
           ABOUT SUSHANT GAUTAM // FULL STACK DEVELOPER // SHOPIFY EXPERT // PROBLEM SOLVER //
-        </motion.span>
+        </Motion.span>
       </div>
       <div className="about-container">
 
         {/* Left Column - Image */}
-        <motion.div
+        <Motion.div
           ref={imageRef}
           className="about-left"
           style={{ scale: imageScale, rotate: imageRotate }}
@@ -68,7 +68,7 @@ function AboutSection() {
               Every codebase tells a story,<br />let&apos;s build yours.
             </ScrollReveal>
           </div>
-        </motion.div>
+        </Motion.div>
 
         {/* Right Column - Text */}
         <div className="about-right">
@@ -81,7 +81,7 @@ function AboutSection() {
 
           <div className="about-grid">
             {about.background && (
-              <ScrollReveal className="about-block" direction="up">
+              <ScrollReveal className="about-block about-block-background" direction="up">
                 <h3 className="about-label">BACKGROUND</h3>
                 <p className="about-text">
                   {about.background}

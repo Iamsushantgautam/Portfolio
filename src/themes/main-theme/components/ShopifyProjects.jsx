@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion as Motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowUpRight, Github, Globe, Lock, Copy, Check } from 'lucide-react'
 import '../styles/ProjectsList.css'
 import portfolioData from '../../../data/portfolio.json'
@@ -33,20 +33,25 @@ function ProjectItem({ project, index }) {
     target: itemRef,
     offset: ["0 1.1", "0.8 1"]
   })
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
   // Animation values - neutralized as requested (no blur/color effects)
   const opacity = 1 // Always fully visible
-  const textX = useTransform(scrollYProgress, [0, 1], [isMobile ? 0 : (isEven ? 80 : -80), 0])
+  const textX = useTransform(smoothProgress, [0, 1], [isMobile ? 0 : (isEven ? 80 : -80), 0])
   const imageScale = 1 // Constant scale
   const imageRotate = 0 // No rotation
 
-  const imageY = useTransform(scrollYProgress, [0, 1], [150, 0]) // Coming from bottom to top
+  const imageY = useTransform(smoothProgress, [0, 1], [150, 0]) // Coming from bottom to top
 
   // Background number parallax
-  const bgNumberY = useTransform(scrollYProgress, [0, 1], [isMobile ? 50 : 100, isMobile ? -50 : -100])
+  const bgNumberY = useTransform(smoothProgress, [0, 1], [isMobile ? 50 : 100, isMobile ? -50 : -100])
 
   // Synchronized object-position scroll for mobile
-  const imageObjectPos = useTransform(scrollYProgress, [0, 1], ["0% 0%", "0% 100%"])
+  const imageObjectPos = useTransform(smoothProgress, [0, 1], ["0% 0%", "0% 100%"])
 
   const handleCopyPw = () => {
     if (project.password) {
@@ -57,20 +62,20 @@ function ProjectItem({ project, index }) {
   }
 
   return (
-    <motion.div
+    <Motion.div
       ref={itemRef}
       className={`plist-item ${isEven ? 'reverse' : ''}`}
       style={{ opacity }}
     >
       {/* Individual Project Background Decoration */}
-      <motion.div
+      <Motion.div
         className="plist-item-bg-decor"
         style={{ y: bgNumberY }}
       >
         {project.number}
-      </motion.div>
+      </Motion.div>
 
-      <motion.div className="plist-content" style={{ x: textX }}>
+      <Motion.div className="plist-content" style={{ x: textX }}>
         <div className="plist-number-wrap">
           <span>{project.number}</span>
         </div>
@@ -94,15 +99,15 @@ function ProjectItem({ project, index }) {
             <Globe size={18} /> Preview
           </a>
         </div>
-      </motion.div>
+      </Motion.div>
 
       <div className="plist-image-wrap">
-        <motion.div
+        <Motion.div
           className="plist-img-frame shopify-store-frame"
           style={{ scale: imageScale, rotate: imageRotate, y: imageY }}
         >
           <div className="store-img-scroll-container">
-            <motion.img
+            <Motion.img
               src={imgMap[project.img] || project.img}
               alt={project.subtitle}
               className="plist-img full-height-img"
@@ -110,9 +115,9 @@ function ProjectItem({ project, index }) {
               loading="lazy"
             />
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
-    </motion.div>
+    </Motion.div>
   )
 }
 
@@ -124,36 +129,46 @@ function ShopifyProjects() {
     target: containerRef,
     offset: ["start end", "end start"]
   })
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
   // Large background text movement
-  const xRight = useTransform(scrollYProgress, [0, 1], [100, -100])
+  const xRight = useTransform(smoothProgress, [0, 1], [100, -100])
 
   const { scrollYProgress: shopifyScroll } = useScroll({
     target: shopifyHeaderRef,
     offset: ["0 1.2", "1 1"]
   })
+  const smoothHeaderProgress = useSpring(shopifyScroll, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
-  const shopifyY = useTransform(shopifyScroll, [0, 1], [0, 0])
-  const shopifyOpacity = useTransform(shopifyScroll, [0, 1], [0, 1])
+  const shopifyY = useTransform(smoothHeaderProgress, [0, 1], [0, 0])
+  const shopifyOpacity = useTransform(smoothHeaderProgress, [0, 1], [0, 1])
 
   return (
     <section className="projects-list-section shopify-section" ref={containerRef}>
       {/* Giant Background Text */}
       <div className="plist-bg-text-container">
-        <motion.span className="plist-bg-text" style={{ x: xRight }}>
+        <Motion.span className="plist-bg-text" style={{ x: xRight }}>
           SHOPIFY PLUS // LIQUID // HEADLESS E-COMMERCE // STORES // UI // CUSTOM THEMES //
-        </motion.span>
+        </Motion.span>
       </div>
 
       <div className="plist-container">
-        <motion.div
+        <Motion.div
           ref={shopifyHeaderRef}
           className="plist-section-header"
           style={{ y: shopifyY, opacity: shopifyOpacity }}
         >
           <span className="plist-eyebrow">E-Commerce Ecosystems</span>
           <h1 className="plist-section-title">Shopify <span className="plist-title-accent">Stores</span></h1>
-        </motion.div>
+        </Motion.div>
 
         {(portfolioData.shopifyProjects || [])
           .filter(p => p && p.active !== false && p.status !== 'off' && p.status !== 'false')

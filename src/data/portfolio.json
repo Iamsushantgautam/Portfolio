@@ -19,7 +19,7 @@
     "description": "I'm a passionate Full Stack Developer who loves building impactful web applications. I enjoy turning ideas into real products and continuously learning new technologies."
   },
   "about": {
-    "background": "I am a B.Tech graduate in Computer Science & Engineering and a Full-Stack Developer passionate about building modern, scalable, and user-friendly web applications. I work with technologies including React.js, Laravel, PHP, Node.js, Express.js, MySQL, MongoDB, and Shopify. I enjoy solving real-world problems through clean code, continuously learning new technologies, and turning ideas into practical digital products.",
+    "background": "Passionate MERN Stack & Shopify Developer focused on building scalable, responsive, and user-focused web applications. Skilled in React.js, Node.js, Express.js, MongoDB, Shopify Liquid, JWT Authentication, and AI integrations using Google Gemini API. Dedicated to creating efficient digital experiences while continuously exploring advanced React, performance optimization, and scalable system design. Currently pursuing M.Tech in Computer Science & Engineering. Open to opportunities in MERN Stack and Shopify Development.",
     "experience": "I have acquired over 1 year of hands-on experience in full-stack development and Shopify ecosystems.",
     "specialties": [
       "FULL STACK WEB DEVELOPMENT",
@@ -479,43 +479,82 @@
       "text": "Dropshipping Automation"
     }
   ],
-  "utilityTools": {
-    "number": "08",
-    "category": "Chrome Extension",
-    "title": "Shopify Product Scraper",
-    "subtitle": "Powerful Data Extraction Utility",
-    "period": "July 2025",
-    "points": [
-      "Developed a Chrome extension to automate extraction of Shopify product data for bulk processing",
-      "Scraped product details including titles, prices, images, and variants using DOM parsing techniques",
-      "Implemented Shopify store detection and collection-based filtering for targeted data extraction",
-      "Built deep scanning functionality and exported data into Shopify-ready CSV format for bulk import"
-    ],
-    "features": [
-      {
-        "icon": "Zap",
-        "label": "Auto-detection"
-      },
-      {
-        "icon": "Database",
-        "label": "Deep Scanning"
-      },
-      {
-        "icon": "BarChart3",
-        "label": "Store Insights"
-      },
-      {
-        "icon": "ShieldCheck",
-        "label": "Manifest V3"
-      }
-    ],
-    "tech": "JavaScript, Chrome Extensions API (Manifest V3), HTML, CSS",
-    "github": "https://github.com/Iamsushantgautam/WitScraper-Shopify-Product-Scraper",
-    "live": "https://witscraper.vercel.app",
-    "img": "/assets/utility-tools/witcraper.png",
-    "status": "on",
-    "active": true
-  },
+  "utilityTools": [
+    {
+      "number": "08",
+      "category": "Chrome Extension",
+      "title": "Shopify Product Scraper",
+      "subtitle": "Powerful Data Extraction Utility",
+      "period": "July 2025",
+      "points": [
+        "Developed a Chrome extension to automate extraction of Shopify product data for bulk processing",
+        "Scraped product details including titles, prices, images, and variants using DOM parsing techniques",
+        "Implemented Shopify store detection and collection-based filtering for targeted data extraction",
+        "Built deep scanning functionality and exported data into Shopify-ready CSV format for bulk import"
+      ],
+      "features": [
+        {
+          "icon": "Zap",
+          "label": "Auto-detection"
+        },
+        {
+          "icon": "Database",
+          "label": "Deep Scanning"
+        },
+        {
+          "icon": "BarChart3",
+          "label": "Store Insights"
+        },
+        {
+          "icon": "ShieldCheck",
+          "label": "Manifest V3"
+        }
+      ],
+      "tech": "JavaScript, Chrome Extensions API (Manifest V3), HTML, CSS",
+      "github": "https://github.com/Iamsushantgautam/WitScraper-Shopify-Product-Scraper",
+      "live": "https://witscraper.vercel.app",
+      "img": "/assets/utility-tools/witcraper.png",
+      "status": "on",
+      "active": true
+    },
+    {
+      "number": "09",
+      "category": "Chrome Extension",
+      "title": "WitPin – Tab & Website Organizer",
+      "subtitle": "Privacy-First Browser Tab Management",
+      "period": "November 2026",
+      "points": [
+        "Developed a browser extension for organizing tabs and managing frequently visited websites",
+        "Implemented website pinning and tab organization for faster browsing and easy access",
+        "Built workspace management functionality to organize browsing sessions",
+        "Created a clean and lightweight interface for improving browser productivity"
+      ],
+      "features": [
+        {
+          "icon": "Pin",
+          "label": "Pin Websites"
+        },
+        {
+          "icon": "Layers",
+          "label": "Tab Organization"
+        },
+        {
+          "icon": "FolderOpen",
+          "label": "Workspaces"
+        },
+        {
+          "icon": "ShieldCheck",
+          "label": "Privacy First"
+        }
+      ],
+      "tech": "JavaScript, HTML, CSS, Chrome Extensions API",
+      "github": "https://github.com/Iamsushantgautam/WitPin--Tab-and-Website-Organizer",
+      "live": "https://wittools.vercel.app/witpin",
+      "img": "/assets/utility-tools/witpin.webp",
+      "status": "on",
+      "active": true
+    }
+  ],
   "trainings": [
     {
       "title": "Full Stack Developer Bootcamp - Master Frontend To Backend",

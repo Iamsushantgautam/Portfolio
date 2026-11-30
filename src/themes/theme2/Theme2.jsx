@@ -38,7 +38,7 @@ export default function Theme2() {
         <FeaturedProjects />
         <ShopifyStores />
         <UtilityTools />
-        <FiverrSection />
+        {/* <FiverrSection /> */}
         <Skills />
         <Process />
         <CTA />
