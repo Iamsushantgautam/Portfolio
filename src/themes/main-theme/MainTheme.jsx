@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from 'react'
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 
 import './styles/index.css'
@@ -8,8 +8,6 @@ import './styles/App.css'
 import CustomCursor from './components/CustomCursor'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
-import FiverrSection from './components/FiverrSection'
-import ShopifyProjects from './components/ShopifyProjects'
 
 // ─── Lazy (below-the-fold, code-split for faster initial load) ────────────────
 const AboutSection = lazy(() => import('./components/AboutSection'))
@@ -17,73 +15,89 @@ const EducationSection = lazy(() => import('./components/EducationSection'))
 const ExperienceSection = lazy(() => import('./components/ExperienceSection'))
 const SkillsSection = lazy(() => import('./components/SkillsSection'))
 const Projects = lazy(() => import('./components/Projects'))
+const ShopifyProjects = lazy(() => import('./components/ShopifyProjects'))
 const UtilityToolsSection = lazy(() => import('./components/UtilityToolsSection'))
 const ContactSection = lazy(() => import('./components/ContactSection'))
 const FooterSection = lazy(() => import('./components/FooterSection'))
 
 // ─── Skeleton fallback shown while lazy sections load ─────────────────────────
-function SectionLoader() {
+function SectionLoader({ minHeight = '240px' }) {
   return (
-    <div style={{
-      width: '100%',
-      minHeight: '200px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      background: 'transparent',
-    }}>
-      <div style={{
-        width: '48px',
-        height: '48px',
-        border: '3px solid rgba(233,30,99,0.15)',
-        borderTop: '3px solid #e91e63',
-        borderRadius: '50%',
-        animation: 'spin 0.8s linear infinite',
-      }} />
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    <div
+      style={{
+        width: '100%',
+        minHeight,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'transparent',
+      }}
+    >
+      <div className="section-loader-spinner" />
+    </div>
+  )
+}
+
+// ─── Viewport-gated lazy mount so offscreen sections don't load/decode upfront ─
+function LazySection({ children, minHeight = '60vh', rootMargin = '600px 0px' }) {
+  const hostRef = useRef(null)
+  const [shouldRender, setShouldRender] = useState(
+    () => typeof IntersectionObserver === 'undefined'
+  )
+
+  useEffect(() => {
+    if (shouldRender) return
+    const el = hostRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldRender(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [shouldRender, rootMargin])
+
+  return (
+    <div ref={hostRef} style={!shouldRender ? { minHeight } : undefined}>
+      {shouldRender ? (
+        <Suspense fallback={<SectionLoader minHeight={minHeight} />}>
+          {children}
+        </Suspense>
+      ) : null}
     </div>
   )
 }
 
 export default function MainTheme() {
   useEffect(() => {
-    // Remove dark-theme class from body when main-theme mounts
     document.body.classList.remove('dark-theme')
 
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
     const isTouch = window.matchMedia('(pointer: coarse)').matches
     const isTablet = isTouch && window.innerWidth >= 768
 
-    // ── Device-adaptive Lenis config ────────────────────────────────
+    // ── Device-adaptive Lenis config (native scroll events only) ──────
     const lenis = new Lenis({
-      // Easing: smooth cubic out — feels natural on all devices
-      easing: (t) => 1 - Math.pow(1 - t, 4),
+      easing: (t) => 1 - Math.pow(1 - t, 3.5),
       anchors: true,
-
-      // Desktop: long luxurious deceleration; mobile: snappier
-      duration: isMobile ? 0.9 : isTablet ? 1.1 : 1.6,
-
-      smoothWheel: !isMobile,          // native scroll on mobile is better
-      syncTouch: isMobile,             // sync Lenis to native touch momentum
-      syncTouchLerp: 0.06,             // silky touch interpolation
-      touchInertiaMultiplier: 25,      // natural inertia throw on touch
-
-      wheelMultiplier: 0.75,           // desktop wheel — controlled deceleration
-      touchMultiplier: isMobile ? 1.0 : 1.6,  // let native touch breathe on phones
-
-      lerp: isMobile ? 0.1 : 0.08,   // smooth interpolation without excessive scroll lag
+      duration: isMobile ? 0.8 : isTablet ? 0.95 : 1.15,
+      smoothWheel: !isMobile,
+      syncTouch: false,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.0,
+      lerp: isMobile ? 0.12 : 0.1,
       infinite: false,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       autoResize: true,
     })
 
-    // Sync Lenis scroll position with framer-motion's scroll tracking
-    lenis.on('scroll', () => {
-      window.dispatchEvent(new Event('scroll', { bubbles: true }))
-    })
-
-    // Drive Lenis with native RAF — works across all framer-motion versions
     let rafId
     function raf(time) {
       lenis.raf(time)
@@ -104,46 +118,42 @@ export default function MainTheme() {
       <Navbar />
       <HeroSection />
 
-      {/* ── Below-the-fold (lazy loaded, each in its own Suspense) ─ */}
-      <Suspense fallback={<SectionLoader />}>
+      {/* ── Below-the-fold (mounted progressively as user scrolls) ─ */}
+      <Suspense fallback={<SectionLoader minHeight="80vh" />}>
         <AboutSection />
       </Suspense>
 
-      <Suspense fallback={<SectionLoader />}>
+      <LazySection minHeight="80vh">
         <EducationSection />
-      </Suspense>
+      </LazySection>
 
-      <Suspense fallback={<SectionLoader />}>
+      <LazySection minHeight="100vh">
         <ExperienceSection />
-      </Suspense>
+      </LazySection>
 
-      <Suspense fallback={<SectionLoader />}>
+      <LazySection minHeight="70vh">
         <SkillsSection />
-      </Suspense>
+      </LazySection>
 
-      <Suspense fallback={<SectionLoader />}>
+      <LazySection minHeight="80vh">
         <Projects />
-      </Suspense>
+      </LazySection>
 
-      <Suspense fallback={<SectionLoader />}>
+      <LazySection minHeight="80vh">
         <ShopifyProjects />
-      </Suspense>
+      </LazySection>
 
-      <Suspense fallback={<SectionLoader />}>
+      <LazySection minHeight="70vh">
         <UtilityToolsSection />
-      </Suspense>
+      </LazySection>
 
-      {/* <Suspense fallback={<SectionLoader />}>
-        <FiverrSection />
-      </Suspense> */}
-
-      <Suspense fallback={<SectionLoader />}>
+      <LazySection minHeight="70vh">
         <ContactSection />
-      </Suspense>
+      </LazySection>
 
-      <Suspense fallback={<SectionLoader />}>
+      <LazySection minHeight="40vh">
         <FooterSection />
-      </Suspense>
+      </LazySection>
     </div>
   )
 }

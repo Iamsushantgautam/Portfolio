@@ -8,7 +8,7 @@
   "personalInfo": {
     "name": "Sushant Kumar Gautam",
     "logotext": "SHK Gautam",
-    "role": "Laravel, MERN & Shopify Developer",
+    "role": "MERN & Shopify Developer",
     "logoRole": "FULL STACK DEVELOPER",
     "email": "iamsushantgautam@gmail.com",
     "phone": "+91-6393958548",
@@ -23,7 +23,6 @@
     "experience": "I have acquired over 1 year of hands-on experience in full-stack development and Shopify ecosystems.",
     "specialties": [
       "FULL STACK WEB DEVELOPMENT",
-      "LARAVEL & PHP DEVELOPMENT",
       "REACT.JS & MERN STACK",
       "RESTFUL API DEVELOPMENT",
       "MYSQL & MONGODB",
@@ -33,7 +32,7 @@
       "DATABASE OPTIMIZATION",
       "PROBLEM SOLVING"
     ],
-    "description": "I'm a Computer Science Engineering undergraduate, passionate about technology, modern frameworks, and web development. I thrive in dynamic environments, with expertise across Laravel MVC, React frontend apps, and custom Shopify store ecosystems.",
+    "description": "I'm a Computer Science Engineering undergraduate, passionate about technology, modern frameworks, and web development. I thrive in dynamic environments, with expertise across MERN stack applications, React frontend apps, and custom Shopify store ecosystems.",
     "stats": [
       {
         "value": "8.32",
@@ -89,13 +88,12 @@
       "title": "Web Specialist Intern",
       "company": "GrrowEzy, Remote, Bengaluru",
       "period": "Nov 2025 - Oct 2026",
-      "description": "Developed full-stack web applications using React.js, Node.js, Express.js, Laravel, PHP, MongoDB, and MySQL. Custom Shopify setups, branding assets, and UI/UX optimization for e-commerce.",
+      "description": "Developed full-stack web applications using React.js, Node.js, Express.js, MongoDB, and MySQL. Custom Shopify setups, branding assets, and UI/UX optimization for e-commerce.",
       "summary": [
-        "   Developed full-stack web applications using React.js, Node.js, Express.js, Laravel, PHP, MongoDB, and MySQL.",
+        "   Developed full-stack web applications using React.js, Node.js, Express.js, MongoDB, and MySQL.",
         "   Built responsive and reusable UI components using React.js, HTML, CSS, and JavaScript.",
-        "   Developed and integrated RESTful APIs using Node.js, Express.js, and Laravel.",
+        "   Developed and integrated RESTful APIs using Node.js and Express.js.",
         "   Designed and optimized Shopify store layouts, visuals, and branding assets",
-        "   Developed scalable web applications utilizing Laravel MVC architecture",
         "   Optimized MySQL databases, queries, and relational data structures for peak performance",
         "   Implemented secure user authentication and role-based access control (RBAC)",
         "   Integrated payment gateways, transaction services, and third-party APIs",
@@ -172,9 +170,9 @@
       "period": "July 2026",
       "description": "Developed a full-stack pet-friendly rental platform with secure authentication, email OTP verification using Resend API. Built scalable RESTful APIs and database-driven CRUD modules for property listings, bookings, users, blogs. Integrated Cloudinary for media management and optimized MySQL queries for performance.",
       "img": "/assets/Projects/pawpertio.png",
-      "live": "https://pawpertio.onrender.com",
+      "live": "https://pawpertio.vercel.app",
       "github": "",
-      "tech": "Laravel 12, PHP, MySQL, Blade, Tailwind CSS, Alpine.js, Filament, Cloudinary, Resend API",
+      "tech": "MySQL, Tailwind CSS, Alpine.js, Cloudinary, Resend API",
       "status": "on",
       "active": true
     },
@@ -265,16 +263,6 @@
           "color": "#000000"
         },
         {
-          "name": "PHP",
-          "icon": "SiPhp",
-          "color": "#777BB4"
-        },
-        {
-          "name": "Laravel 12",
-          "icon": "SiLaravel",
-          "color": "#FF2D20"
-        },
-        {
           "name": "Python",
           "icon": "SiPython",
           "color": "#3776AB"
@@ -311,12 +299,12 @@
         },
         {
           "name": "Email OTP",
-          "icon": "SiGmail",
+          "icon": "MailCheck",
           "color": "#EA4335"
         },
         {
           "name": "Resend API",
-          "icon": "SiGmail",
+          "icon": "SiResend",
           "color": "#000000"
         }
       ]

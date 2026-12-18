@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion as Motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { FaLinkedinIn, FaGithub, FaInstagram } from 'react-icons/fa'
 import { SiFiverr } from 'react-icons/si'
 import { Copy, CheckCircle2 } from 'lucide-react'
@@ -18,9 +18,10 @@ function FooterSection() {
     target: containerRef,
     offset: ["start end", "end start"]
   })
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.25 })
 
   // Giant background text scroll
-  const xMove = useTransform(scrollYProgress, [0, 1], [-100, 200])
+  const xMove = useTransform(smoothProgress, [0, 1], [-100, 200])
 
   const handleCopy = () => {
     navigator.clipboard.writeText(personalInfo?.email || 'iamsushantgautam@gmail.com')
@@ -48,20 +49,20 @@ function FooterSection() {
     <footer className="footer-section" ref={containerRef}>
       {/* Giant Background Text Animation */}
       <div className="footer-bg-text-container">
-        <motion.span className="footer-bg-text" style={{ x: xMove }}>
+        <Motion.span className="footer-bg-text" style={{ x: xMove }}>
           SUSHANT GAUTAM // PORTFOLIO 2026 // MADE WITH LOVE // OPEN TO PROJECTS //
-        </motion.span>
+        </Motion.span>
       </div>
 
       <div className="footer-container">
 
         {/* Social Banner / Brand */}
-        <motion.div
+        <Motion.div
           className="social-banner"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="brand-text">
             <span className="brand-code">CODE</span><br />
@@ -97,15 +98,15 @@ function FooterSection() {
               </a>
             )}
           </div>
-        </motion.div>
+        </Motion.div>
 
         {/* Contact CTA */}
-        <motion.div
+        <Motion.div
           className="contact-area"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="contact-eyebrow">Looking for a new talent?</span>
 
@@ -127,15 +128,15 @@ function FooterSection() {
             <span>•</span> <a href="/shopifystore">Shopify Store</a>
             <span>•</span> <a href="/portfolios">Portfolios Showcase</a>
           </div>
-        </motion.div>
+        </Motion.div>
 
         {/* Footer Bottom Info Grid */}
-        <motion.div
+        <Motion.div
           className="footer-bottom-grid"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 1 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.6 }}
         >
           {/* Left */}
           <div className="footer-bottom-col">
@@ -154,7 +155,7 @@ function FooterSection() {
             <span className="f-label">Uttar Pradesh, Lucknow</span>
             <span className="f-value">Current Time: {currentTime}</span>
           </div>
-        </motion.div>
+        </Motion.div>
 
       </div>
     </footer>

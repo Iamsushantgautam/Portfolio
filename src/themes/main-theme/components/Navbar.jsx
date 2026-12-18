@@ -55,7 +55,6 @@ const Navbar = () => {
           href={sushantCV}
           download="Sushant_CV.pdf"
           className="nav-cta"
-          whileHover={{ scale: 1.05, rotate: -2 }}
           whileTap={{ scale: 0.95 }}
         >
           DOWNLOAD CV

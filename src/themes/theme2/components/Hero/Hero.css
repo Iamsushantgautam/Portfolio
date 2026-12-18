@@ -371,7 +371,7 @@
   50% { transform: translateY(-10px) rotate(2deg); }
 }
 
-.theme2-float-tech-laravel {
+.theme2-float-tech-node {
   top: 4%;
   left: -6%;
   animation: theme2-float-1 4.5s ease-in-out infinite;
@@ -434,7 +434,7 @@
   .theme2-float-card-bottom {
     left: 0%;
   }
-  .theme2-float-tech-laravel { left: 0%; }
+  .theme2-float-tech-node { left: 0%; }
   .theme2-float-tech-react { right: 20%; }
   .theme2-float-tech-shopify { right: -4%; }
   .theme2-float-tech-canva { left: -6%; }
@@ -481,7 +481,7 @@
     width: 26px;
     height: 26px;
   }
-  .theme2-float-tech-laravel { top: 2%; left: 2%; }
+  .theme2-float-tech-node { top: 2%; left: 2%; }
   .theme2-float-tech-react { top: -6%; right: 22%; }
   .theme2-float-tech-shopify { top: 38%; right: 0%; }
   .theme2-float-tech-canva { top: 44%; left: 0%; }
@@ -528,7 +528,7 @@
     width: 22px;
     height: 22px;
   }
-  .theme2-float-tech-laravel { top: 0%; left: -2%; }
+  .theme2-float-tech-node { top: 0%; left: -2%; }
   .theme2-float-tech-react { top: -8%; right: 15%; }
   .theme2-float-tech-shopify { top: 36%; right: -2%; }
   .theme2-float-tech-canva { top: 42%; left: -2%; }

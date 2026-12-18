@@ -75,8 +75,9 @@
 
 .chrome-section .plist-category {
   color: #fff;
-  -webkit-text-stroke: 2px #000;
-  text-shadow: 6px 6px 0px #000;
+  -webkit-text-stroke: 5px #000;
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0px #000;
   letter-spacing: 0.02em;
 }
 
@@ -103,13 +104,6 @@
   padding: 1rem;
   border: 3px solid #000;
   box-shadow: 6px 6px 0px #000;
-  transition: all 0.3s ease;
-}
-
-.chrome-feature-item:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0px #000;
-  background: #fff;
 }
 
 .chrome-feature-item svg {
@@ -141,8 +135,9 @@
 .mern-section .plist-category,
 .shopify-section .plist-category {
   color: #fff;
-  -webkit-text-stroke: 2px #000;
-  text-shadow: 6px 6px 0px #000;
+  -webkit-text-stroke: 5px #000;
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0px #000;
   letter-spacing: 0.02em;
 }
 
@@ -248,8 +243,8 @@
 .plist-category {
   font-family: 'Outfit', sans-serif;
   font-size: clamp(2.8rem, 6.5vw, 6rem);
-  font-weight: 950;
-  line-height: 0.95;
+  font-weight: 900;
+  line-height: 1;
   text-transform: uppercase;
   margin: 0;
   letter-spacing: 0.02em;
@@ -303,19 +298,11 @@
   letter-spacing: 0.05em;
   text-transform: none;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   box-shadow: 10px 10px 0px #000000;
   /* Deep black shadow */
   margin: 1.5rem 0;
   position: relative;
   z-index: 10;
-}
-
-.plist-pw-copy-btn:hover {
-  transform: translate(-6px, -6px);
-  box-shadow: 16px 16px 0px #000000;
-  background: var(--accent-secondary);
-  /* Pops with Cyan/Yellow on hover */
 }
 
 .plist-pw-copy-btn:active {
@@ -411,14 +398,6 @@
   text-decoration: none;
   border: 4px solid #000;
   box-shadow: 10px 10px 0px #000;
-  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.plist-btn.live:hover {
-  transform: translate(-6px, -6px);
-  box-shadow: 16px 16px 0px #000;
-  background: var(--accent-secondary);
-  /* Switched hover and default */
 }
 
 /* ── Premium GitHub Code Button Style ── */
@@ -439,30 +418,11 @@
   border: 4px solid #ffffff;
   /* White border for POP */
   box-shadow: 10px 10px 0px #000000;
-  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.plist-btn.github:hover {
-  transform: translate(-6px, -6px);
-  box-shadow: 16px 16px 0px #000000;
-  background: var(--accent);
-  /* Turn Pink or Vibrant Red on hover */
-  color: #ffffff;
-  border-color: #000000;
-  /* Switch to black border on hover */
 }
 
 .plist-btn.github:active {
   transform: translate(2px, 2px);
   box-shadow: 4px 4px 0px #000000;
-}
-
-.plist-btn svg {
-  transition: transform 0.3s ease;
-}
-
-.plist-btn:hover svg {
-  transform: rotate(15deg) scale(1.1);
 }
 
 /* ── Image Side ── */
@@ -563,17 +523,6 @@
   will-change: transform;
 }
 
-/* On desktop (hover support), pause by default and scroll on hover */
-@media (hover: hover) and (pointer: fine) {
-  .plist-browser-screen .plist-img {
-    animation-play-state: paused;
-  }
-  
-  .plist-browser-mockup:hover .plist-browser-screen .plist-img {
-    animation-play-state: running;
-  }
-}
-
 
 
 /* ── Base frame (used by Shopify & Utility; MERN uses browser-mockup) ── */
@@ -622,13 +571,6 @@
   height: 100% !important;
   object-fit: cover;
   object-position: top;
-  /* Start at the top */
-  transition: object-position 15s linear;
-  /* Smooth linear scroll */
-}
-
-.store-img-scroll-container:hover .full-height-img {
-  object-position: bottom;
 }
 
 /* Adjust scroll amount for different screen sizes */
@@ -678,20 +620,14 @@
   border: 3px solid #000;
   box-shadow: 6px 6px 0px var(--accent);
   margin-bottom: 2rem;
-  transition: all 0.3s ease;
-}
-
-.plist-eyebrow:hover {
-  transform: translateY(-3px);
-  box-shadow: 10px 10px 0px var(--accent);
 }
 
 .plist-section-title {
   font-family: 'Outfit', sans-serif;
   font-size: clamp(3.5rem, 10vw, 8rem);
-  font-weight: 1000;
+  font-weight: 900;
   color: #000;
-  line-height: 0.85;
+  line-height: 0.92;
   text-transform: uppercase;
 }
 
@@ -699,8 +635,9 @@
   display: block;
   /* Stack it below 'Latest' for a massive effect */
   color: #fff;
-  -webkit-text-stroke: 2.5px #000;
-  text-shadow: 8px 8px 0px #000;
+  -webkit-text-stroke: 5px #000;
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0px #000;
 }
 
 /* ── Responsive ── */
@@ -805,13 +742,17 @@
     gap: 0;
   }
 
-  .plist-category {
-    font-size: clamp(1.75rem, 7vw, 3rem);
-    letter-spacing: 0.02em;
+  .plist-category,
+  .mern-section .plist-category,
+  .shopify-section .plist-category,
+  .chrome-section .plist-category {
+    font-size: clamp(2.1rem, 8.5vw, 3rem);
+    letter-spacing: 0.015em;
     word-break: break-word;
-    line-height: 1.05;
-    -webkit-text-stroke: 1.5px #000;
-    text-shadow: 4px 4px 0px #000;
+    line-height: 1.08;
+    -webkit-text-stroke: 4px #000;
+    paint-order: stroke fill;
+    text-shadow: 3px 3px 0px #000;
   }
 
   .plist-subtitle {
@@ -870,23 +811,6 @@
   border: 4px solid #fff;
   padding: 1.3rem 3rem;
   box-shadow: 10px 10px 0 rgba(255,255,255,0.25);
-  transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.plist-page-cta-btn:hover {
-  transform: translate(-5px, -5px);
-  box-shadow: 15px 15px 0 rgba(255,255,255,0.3);
-  background: #fff;
-  color: #FF4500;
-  border-color: #000;
-}
-
-.plist-page-cta-btn svg {
-  transition: transform 0.3s ease;
-}
-
-.plist-page-cta-btn:hover svg {
-  transform: translate(3px, -3px);
 }
 
 /* ── Section Loader Fallback ── */

@@ -1,17 +1,20 @@
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import { useRef, useState, useEffect } from 'react'
-import { ArrowUpRight, X, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react'
-import expImg from '../../../assets/exp.png'
-import myPic3 from '../../../assets/mypic3.png'
+import { motion as Motion, useScroll, useTransform, useSpring, useMotionValue, useMotionValueEvent, AnimatePresence } from 'framer-motion'
+import { useRef, useState, useEffect, useCallback } from 'react'
+import { createPortal } from 'react-dom'
+import { ArrowUpRight, X, CheckCircle2 } from 'lucide-react'
+import expImg from '../../../assets/exp.webp'
+import myPic3 from '../../../assets/mypic3.webp'
 import '../styles/ExperienceSection.css'
 import portfolioData from '../../../data/portfolio.json'
 
-function ExperienceCard({ exp, index, cardTheme, onOpenModal }) {
+const CARD_THEMES = ['theme-pink', 'theme-cyan', 'theme-white']
+
+function ExperienceCard({ exp, cardTheme, onOpenModal }) {
   return (
     <div className="exp-card-wrapper">
-      <div className={`exp-card ${cardTheme}`}>
+      <article className={`exp-card ${cardTheme}`}>
         {/* Dynamic Background Number for each card */}
-        <div className="exp-card-number-bg">
+        <div className="exp-card-number-bg" aria-hidden="true">
           {exp.number}
         </div>
 
@@ -26,10 +29,14 @@ function ExperienceCard({ exp, index, cardTheme, onOpenModal }) {
           <p className="exp-desc">{exp.description}</p>
         </div>
 
-        <button onClick={() => onOpenModal(exp)} className="exp-more">
+        <button
+          type="button"
+          onClick={() => onOpenModal(exp)}
+          className="exp-more"
+        >
           View Summary <ArrowUpRight size={18} strokeWidth={3} />
         </button>
-      </div>
+      </article>
     </div>
   )
 }
@@ -37,107 +44,195 @@ function ExperienceCard({ exp, index, cardTheme, onOpenModal }) {
 function ExperienceSection() {
   const sectionRef = useRef(null)
   const rightColRef = useRef(null)
+  const trackRef = useRef(null)
+
   const [selectedExp, setSelectedExp] = useState(null)
-  const [isMobile, setIsMobile] = useState(false)
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 1024px)').matches : false
+  )
   const [activeIndex, setActiveIndex] = useState(0)
+  const maxScrollX = useMotionValue(0)
 
   const experiences = portfolioData.experiences || []
 
+  // Sync breakpoint with CSS @media (max-width: 1024px)
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 1024)
-    }
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
+    const mediaQuery = window.matchMedia('(max-width: 1024px)')
+    const updateMobile = (e) => setIsMobile(e.matches)
+
+    mediaQuery.addEventListener('change', updateMobile)
+    return () => mediaQuery.removeEventListener('change', updateMobile)
   }, [])
+
+  // Measure exact horizontal scroll travel dynamically for any number of cards & viewport sizes
+  const measureTrack = useCallback(() => {
+    if (!rightColRef.current || !trackRef.current || isMobile) {
+      maxScrollX.set(0)
+      return
+    }
+    const trackWidth = trackRef.current.scrollWidth
+    const viewportWidth = rightColRef.current.clientWidth
+    const computedStyle = window.getComputedStyle(rightColRef.current)
+    const paddingLeft = parseFloat(computedStyle.paddingLeft) || 0
+    const availableViewport = Math.max(0, viewportWidth - paddingLeft)
+    const cardWrappers = trackRef.current.querySelectorAll('.exp-card-wrapper')
+    const lastWrapper = cardWrappers[cardWrappers.length - 1]
+    const lastWrapperWidth = lastWrapper ? lastWrapper.offsetWidth : availableViewport
+
+    // Stop cleanly so the final card sits centered in the right column viewport
+    const endCenterOffset = Math.max(0, (availableViewport - lastWrapperWidth) / 2)
+    const distance = Math.max(0, trackWidth - availableViewport - endCenterOffset)
+    maxScrollX.set(distance)
+  }, [isMobile, maxScrollX])
+
+  useEffect(() => {
+    if (!rightColRef.current || !trackRef.current) return
+
+    const observer = new ResizeObserver(measureTrack)
+    observer.observe(rightColRef.current)
+    observer.observe(trackRef.current)
+    window.addEventListener('resize', measureTrack)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measureTrack)
+    }
+  }, [measureTrack, experiences.length])
+
+  // Close modal on Escape & lock background scroll cleanly
+  useEffect(() => {
+    if (!selectedExp) return
+
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedExp(null)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [selectedExp])
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start start", "end end"]
+    offset: ['start start', 'end end']
   })
 
-  // Map vertical scroll progress to horizontal translation
-  // There are 3 cards, so to translate 2 card widths left, we shift by 2/3 (66.66%) of the track width
-  const xTransform = useTransform(scrollYProgress, [0.05, 0.95], ["0%", "-66.66%"], { clamp: true })
+  // Spring-smoothed progress eliminates wheel/trackpad micro-jitter
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 26,
+    mass: 0.25,
+    restDelta: 0.0005
+  })
 
-  // Large background text movement - sync with others
-  const bgTextX = useTransform(scrollYProgress, [0.05, 0.95], [150, -150], { clamp: true })
+  // Hold briefly at start/end so the first and last cards feel intentional
+  const trackProgress = useTransform(smoothProgress, [0.06, 0.94], [0, 1], { clamp: true })
+  const xTransform = useTransform([trackProgress, maxScrollX], ([progress, max]) => -progress * max)
 
-  // Handle active index detection on scroll for mobile
-  const handleMobileScroll = () => {
-    if (!rightColRef.current || !isMobile || experiences.length === 0) return
-    const container = rightColRef.current
-    const cardWrapper = container.querySelector('.exp-card-wrapper')
-    if (!cardWrapper) return
-    const scrollLeft = container.scrollLeft
-    const step = cardWrapper.offsetWidth + 20 // card width + track gap
-    const newIndex = Math.round(scrollLeft / step)
-    const clampedIndex = Math.min(Math.max(newIndex, 0), experiences.length - 1)
-    if (clampedIndex !== activeIndex) {
-      setActiveIndex(clampedIndex)
-    }
-  }
+  // Synchronized background typography & subtle portrait parallax
+  const bgTextX = useTransform(smoothProgress, [0, 1], [140, -160])
+  const portraitY = useTransform(smoothProgress, [0, 1], [14, -14])
 
-  const scrollToCard = (index) => {
-    if (!rightColRef.current) return
-    const container = rightColRef.current
-    const cardWrappers = container.querySelectorAll('.exp-card-wrapper')
-    if (cardWrappers[index]) {
-      cardWrappers[index].scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest'
-      })
-      setActiveIndex(index)
-    }
-  }
+  // Keep activeIndex synced on desktop for the progress indicator
+  useMotionValueEvent(trackProgress, 'change', (latest) => {
+    if (isMobile || experiences.length <= 1) return
+    const idx = Math.min(
+      Math.max(Math.round(latest * (experiences.length - 1)), 0),
+      experiences.length - 1
+    )
+    setActiveIndex((prev) => (prev !== idx ? idx : prev))
+  })
 
-  // Touch swipe gesture handlers for mobile
-  const [touchStart, setTouchStart] = useState(null)
-  const [touchEnd, setTouchEnd] = useState(null)
+  const desktopSectionHeight = `calc(100vh + ${Math.max(experiences.length - 1, 1) * 95}vh)`
+  const formattedActive = String(activeIndex + 1).padStart(2, '0')
+  const formattedTotal = String(Math.max(experiences.length, 1)).padStart(2, '0')
 
-  const minSwipeDistance = 40
-
-  const handleTouchStart = (e) => {
-    setTouchEnd(null)
-    setTouchStart(e.targetTouches[0].clientX)
-  }
-
-  const handleTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX)
-  }
-
-  const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd) return
-    const distance = touchStart - touchEnd
-    if (distance > minSwipeDistance) {
-      handleNext()
-    } else if (distance < -minSwipeDistance) {
-      handlePrev()
-    }
-  }
-
-  const handlePrev = () => {
-    const prevIdx = Math.max(activeIndex - 1, 0)
-    scrollToCard(prevIdx)
-  }
-
-  const handleNext = () => {
-    const nextIdx = Math.min(activeIndex + 1, experiences.length - 1)
-    scrollToCard(nextIdx)
-  }
+  const modalNode = (
+    <AnimatePresence>
+      {selectedExp && (
+        <Motion.div
+          className="exp-modal-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          onClick={() => setSelectedExp(null)}
+        >
+          <Motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="exp-modal-heading"
+            initial={{ opacity: 0, scale: 0.92, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 18 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            onClick={(e) => e.stopPropagation()}
+            className="exp-modal"
+          >
+            <div className="exp-modal-header">
+              <div className="exp-modal-meta">
+                <span id="exp-modal-heading" className="exp-modal-title">Summary</span>
+                <h4 className="exp-modal-role">{selectedExp.title}</h4>
+                <div className="exp-modal-company-row">
+                  <span>{selectedExp.company}</span>
+                  <span>•</span>
+                  <span>{selectedExp.period}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="exp-modal-close"
+                onClick={() => setSelectedExp(null)}
+                aria-label="Close summary modal"
+              >
+                <X size={24} />
+              </button>
+            </div>
+            <div className="exp-modal-content" data-lenis-prevent>
+              <ul className="exp-modal-list">
+                {(selectedExp.summary || []).map((item, i) => (
+                  <Motion.li
+                    key={i}
+                    className="exp-modal-item"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: Math.min(i * 0.035, 0.35), duration: 0.25 }}
+                  >
+                    <span className="exp-modal-icon" aria-hidden="true">
+                      <CheckCircle2 size={20} strokeWidth={2} />
+                    </span>
+                    <p>{item.trim()}</p>
+                  </Motion.li>
+                ))}
+              </ul>
+            </div>
+          </Motion.div>
+        </Motion.div>
+      )}
+    </AnimatePresence>
+  )
 
   return (
-    <section className="exp-section" ref={sectionRef}>
+    <section
+      className="exp-section"
+      ref={sectionRef}
+      style={!isMobile ? { '--exp-section-height': desktopSectionHeight } : undefined}
+    >
       {/* Giant Background Text */}
-      <div className="exp-bg-text-container">
-        <motion.span
+      <div className="exp-bg-text-container" aria-hidden="true">
+        <Motion.span
           className="exp-bg-text"
           style={{ x: bgTextX }}
         >
           EXPERIENCE // JOURNEY // PROFESSIONAL // CAREER // GROWTH //
-        </motion.span>
+        </Motion.span>
       </div>
 
       <div className="exp-sticky-wrapper">
@@ -149,101 +244,65 @@ function ExperienceSection() {
         {/* Split Layout Container */}
         <div className="exp-split-container">
 
-          {/* Left Column: Polaroid Image (Sticky & Solid Layer) */}
+          {/* Left Column: Portrait Image (Sticky & Solid Layer) */}
           <div className="exp-left-col">
-            <img src={isMobile ? myPic3 : expImg} alt="Sushant Gautam" className="exp-intro-img" />
+            <Motion.img
+              src={isMobile ? myPic3 : expImg}
+              alt="Sushant Gautam"
+              className="exp-intro-img"
+              style={isMobile ? undefined : { y: portraitY }}
+              initial={{ opacity: 0, scale: 0.94 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
           {/* Right Column: Sliding Cards Viewport */}
           <div
             className="exp-right-col"
             ref={rightColRef}
-            onScroll={handleMobileScroll}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            data-lenis-prevent
+            data-lenis-prevent={isMobile ? '' : undefined}
           >
-            <motion.div
+            <Motion.div
+              ref={trackRef}
               className="exp-track"
-              style={isMobile ? {} : { x: xTransform }}
+              style={isMobile ? undefined : { x: xTransform }}
             >
-              {experiences.map((exp, index) => {
-                const themes = ['theme-pink', 'theme-cyan', 'theme-white']
-                const cardTheme = themes[index % themes.length]
-
-                return (
-                  <ExperienceCard
-                    key={index}
-                    exp={exp}
-                    index={index}
-                    cardTheme={cardTheme}
-                    onOpenModal={setSelectedExp}
-                  />
-                )
-              })}
-            </motion.div>
+              {experiences.map((exp, index) => (
+                <ExperienceCard
+                  key={`${exp.number || index}-${exp.title}`}
+                  exp={exp}
+                  cardTheme={CARD_THEMES[index % CARD_THEMES.length]}
+                  onOpenModal={setSelectedExp}
+                />
+              ))}
+            </Motion.div>
           </div>
 
         </div>
 
-        {/* Mobile Carousel Controls */}
-        {isMobile && experiences.length > 0 && (
-          <div className="exp-mobile-controls">
-            <button
-              className="exp-nav-btn"
-              onClick={handlePrev}
-              disabled={activeIndex === 0}
-              aria-label="Previous Experience"
-            >
-              <ChevronLeft size={22} strokeWidth={3} />
-            </button>
-
-            <button
-              className="exp-nav-btn"
-              onClick={handleNext}
-              disabled={activeIndex === experiences.length - 1}
-              aria-label="Next Experience"
-            >
-              <ChevronRight size={22} strokeWidth={3} />
-            </button>
+        {/* Desktop Scroll Progress Indicator */}
+        {!isMobile && experiences.length > 1 && (
+          <div className="exp-progress-container">
+            <div className="exp-progress-header">
+              <span className="exp-progress-label">SCROLL TO EXPLORE TIMELINE</span>
+              <span className="exp-progress-count">{formattedActive} / {formattedTotal}</span>
+            </div>
+            <div className="exp-progress-bar-track">
+              <Motion.div
+                className="exp-progress-bar-fill"
+                style={{ scaleX: trackProgress }}
+              />
+            </div>
           </div>
         )}
 
       </div>
 
-      <AnimatePresence>
-        {selectedExp && (
-          <div className="exp-modal-overlay" onClick={() => setSelectedExp(null)}>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, y: 50 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 50 }}
-              onClick={(e) => e.stopPropagation()}
-              className="exp-modal"
-            >
-              <div className="exp-modal-header">
-                <h3 className="exp-modal-title">Summary :</h3>
-                <button className="exp-modal-close" onClick={() => setSelectedExp(null)}>
-                  <X size={24} />
-                </button>
-              </div>
-              <div className="exp-modal-content" data-lenis-prevent>
-                <ul className="exp-modal-list">
-                  {(selectedExp.summary || []).map((item, i) => (
-                    <li key={i} className="exp-modal-item">
-                      <span className="exp-modal-icon">
-                        <CheckCircle2 size={24} strokeWidth={1.5} />
-                      </span>
-                      <p>{item}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      {typeof document !== 'undefined' ? createPortal(modalNode, document.body) : modalNode}
     </section>
   )
 }

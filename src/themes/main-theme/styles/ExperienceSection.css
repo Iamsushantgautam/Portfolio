@@ -16,8 +16,8 @@
 /* Desktop horizontal scroll needs vertical space */
 @media (min-width: 1025px) {
   .exp-section {
-    height: 250vh;
-    /* Scroll depth to drive horizontal transition */
+    height: var(--exp-section-height, 200vh);
+    /* Scroll depth scaled to card count */
   }
 }
 
@@ -45,6 +45,7 @@
   text-transform: uppercase;
   letter-spacing: -0.02em;
   transform: translateY(-50%);
+  will-change: transform;
 }
 
 /* ── Sticky Viewport Container ── */
@@ -93,18 +94,19 @@
 .exp-title {
   font-family: 'Outfit', sans-serif;
   font-size: clamp(3rem, 6vw, 5.5rem);
-  font-weight: 950;
+  font-weight: 900;
   color: #000;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   margin: 0;
 }
 
 .exp-title-accent {
   color: #fff;
-  -webkit-text-stroke: 2px #000;
-  text-shadow: 6px 6px 0px #000;
+  -webkit-text-stroke: 5px #000;
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0px #000;
 }
 
 /* ── Split Layout Container ── */
@@ -146,13 +148,14 @@
   height: 100%;
   box-sizing: border-box;
   padding-left: 3rem;
-  /* Smooth fade-out mask on the left edge as cards slide behind the image */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 150px);
-  mask-image: linear-gradient(to right, transparent 0%, #000 150px);
+  /* Smooth fade-out mask on the left edge as cards slide behind the portrait */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 36px, #000 84px);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 36px, #000 84px);
 }
 
 .exp-track {
   display: flex;
+  align-items: stretch;
   width: max-content;
   will-change: transform;
 }
@@ -165,7 +168,7 @@
   flex-shrink: 0;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   box-sizing: border-box;
   padding: 0 1.5rem;
 }
@@ -174,7 +177,8 @@
 .exp-card {
   width: 100%;
   max-width: 600px;
-  min-height: 380px;
+  min-height: 400px;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -186,7 +190,6 @@
   background-clip: padding-box;
   position: relative;
   overflow: hidden;
-  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
   box-sizing: border-box;
 }
 
@@ -207,23 +210,17 @@
 
 /* Asymmetric rotations on desktop */
 @media (min-width: 1025px) {
-  .exp-card-wrapper:nth-child(1) .exp-card {
+  .exp-card-wrapper:nth-child(3n+1) .exp-card {
     transform: rotate(-1deg);
   }
 
-  .exp-card-wrapper:nth-child(2) .exp-card {
+  .exp-card-wrapper:nth-child(3n+2) .exp-card {
     transform: rotate(1deg);
   }
 
-  .exp-card-wrapper:nth-child(3) .exp-card {
+  .exp-card-wrapper:nth-child(3n) .exp-card {
     transform: rotate(-1.5deg);
   }
-}
-
-.exp-card:hover {
-  transform: translate(-8px, -12px) rotate(0deg) !important;
-  box-shadow: 20px 20px 0px #000;
-  z-index: 10;
 }
 
 /* ── Card Themes ── */
@@ -258,11 +255,6 @@
   color: #fff;
   border: 2px solid #000;
   box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
-}
-
-.exp-card.theme-pink .exp-more:hover {
-  background: #fff;
-  color: #000;
 }
 
 .exp-card.theme-cyan {
@@ -300,11 +292,6 @@
   box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
 }
 
-.exp-card.theme-cyan .exp-more:hover {
-  background: #fff;
-  color: #000;
-}
-
 .exp-card.theme-white {
   background: #ffffff;
   color: #000;
@@ -338,11 +325,6 @@
   color: #fff;
   border: 2px solid #000;
   box-shadow: 4px 4px 0px #000;
-}
-
-.exp-card.theme-white .exp-more:hover {
-  background: #000;
-  color: #fff;
 }
 
 /* ── Content Styling ── */
@@ -414,12 +396,8 @@
   border-radius: 50px;
   cursor: pointer;
   z-index: 1;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   margin-top: 1.5rem;
-}
-
-.exp-card:hover .exp-more {
-  transform: scale(1.03);
 }
 
 /* ── Experience Section Direct Image Styling ── */
@@ -456,12 +434,6 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   box-shadow: 4px 4px 0px #000;
-  transition: all 0.2s ease;
-}
-
-.exp-scroll-hint:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #000;
 }
 
 .exp-scroll-hint .arrow {
@@ -483,11 +455,18 @@
 .exp-progress-container {
   width: 100%;
   max-width: 1400px;
-  margin: 2rem auto 0 auto;
+  margin: 0.75rem auto 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.45rem;
   z-index: 10;
+}
+
+.exp-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .exp-progress-label {
@@ -498,22 +477,35 @@
   color: #000;
 }
 
+.exp-progress-count {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: #000;
+  color: #fff;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
 .exp-progress-bar-track {
   width: 100%;
-  height: 14px;
+  height: 12px;
   background: #fff;
   border: 3px solid #000;
   box-shadow: 4px 4px 0px #000;
-  border-radius: 4px;
+  border-radius: 999px;
   overflow: hidden;
   position: relative;
   box-sizing: border-box;
 }
 
 .exp-progress-bar-fill {
+  width: 100%;
   height: 100%;
   background: var(--accent);
-  border-right: 3px solid #000;
+  transform-origin: left center;
+  will-change: transform;
 }
 
 /* ── Modal Pop-Art Style ── */
@@ -575,27 +567,57 @@
 .exp-modal-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
+  align-items: flex-start;
+  margin-bottom: 1.75rem;
+  gap: 1rem;
+}
+
+.exp-modal-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
 }
 
 .exp-modal-title {
   font-family: 'Outfit', sans-serif;
-  font-size: 1.8rem;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: var(--accent-secondary);
+  padding: 0.25rem 0.75rem;
+  border: 2.5px solid #000;
+  box-shadow: 3px 3px 0px #000;
+  border-radius: 6px;
+  margin: 0;
+}
+
+.exp-modal-role {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
   font-weight: 900;
   color: #000;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  background: var(--accent-secondary);
-  padding: 0.4rem 1rem;
-  border: 3px solid #000;
-  box-shadow: 4px 4px 0px #000;
-  margin: 0;
+  line-height: 1.15;
+  margin: 0.25rem 0 0 0;
+}
+
+.exp-modal-company-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333;
 }
 
 .exp-modal-close {
   background: #000;
-  border: 3px solid #000;
   cursor: pointer;
   color: #fff;
   width: 44px;
@@ -605,17 +627,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
   position: absolute;
   top: -22px;
   right: -22px;
   box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
-}
-
-.exp-modal-close:hover {
-  transform: rotate(90deg) scale(1.1);
-  background: var(--accent);
-  box-shadow: 3px 3px 0px #000;
 }
 
 .exp-modal-list {
@@ -662,7 +677,7 @@
 
 @media (max-width: 1024px) {
   .exp-section {
-    padding: 0.5rem 0 3rem 0;
+    padding: 0 0 2.5rem 0;
     height: auto !important;
     /* Stack vertically on mobile/tablet */
   }
@@ -676,14 +691,14 @@
     top: 0;
     height: auto;
     width: 100%;
-    padding: 2rem 0;
+    padding: 2rem 0 1.5rem;
   }
 
   .exp-header-sticky {
     align-items: center;
     text-align: center;
-    margin-bottom: 0.5rem;
-    padding: 0 1.5rem;
+    margin-bottom: 1rem;
+    padding: 0 1.25rem;
   }
 
   .exp-eyebrow {
@@ -693,7 +708,7 @@
   .exp-split-container {
     flex-direction: column;
     width: 100%;
-    gap: 0.8rem;
+    gap: 1rem;
   }
 
   .exp-left-col {
@@ -708,9 +723,9 @@
   }
 
   .exp-intro-img {
-    margin: 0.5rem auto 1rem;
-    width: 200px;
-    max-width: 55%;
+    margin: 0.25rem auto 0.5rem;
+    width: 190px;
+    max-width: 52%;
     border: none;
     box-shadow: none;
   }
@@ -721,7 +736,7 @@
   }
 
   .exp-right-col {
-    --card-w: min(84vw, 500px);
+    --card-w: min(86vw, 460px);
     width: 100%;
     max-width: 100%;
     overflow-x: auto !important;
@@ -746,22 +761,25 @@
   .exp-track {
     display: flex;
     flex-direction: row !important;
-    /* Keep horizontal on mobile */
+    align-items: stretch;
+    /* Keep horizontal and equal-height on mobile */
     width: max-content;
     transform: none !important;
     /* Block framer motion slide effect */
-    gap: 1.25rem;
-    padding: 0 calc((100% - var(--card-w)) / 2) 2rem calc((100% - var(--card-w)) / 2);
-    /* Symmetrical padding ensures the active card is perfectly centered */
+    gap: 1rem;
+    padding: 0.4rem calc((100% - var(--card-w)) / 2) 1rem calc((100% - var(--card-w)) / 2);
+    /* Symmetrical padding ensures the active card is centered without shadow clipping */
     box-sizing: border-box;
     touch-action: pan-x pan-y !important;
   }
 
   .exp-card-wrapper {
     width: var(--card-w) !important;
-    max-width: 500px;
+    max-width: 460px;
     flex-shrink: 0;
+    align-items: stretch;
     scroll-snap-align: center;
+    scroll-snap-stop: always;
     padding: 0;
   }
 
@@ -769,9 +787,10 @@
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
-    min-height: auto;
+    height: 100%;
+    min-height: 360px;
     transform: none !important;
-    padding: 2.5rem 2rem;
+    padding: 2rem 1.75rem;
   }
 
   .exp-card-number-bg {
@@ -797,8 +816,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.5rem;
-    margin-top: 1.2rem;
+    gap: 1.25rem;
+    margin-top: 0.75rem;
     width: 100%;
     z-index: 20;
     position: relative;
@@ -816,14 +835,7 @@
     justify-content: center;
     cursor: pointer;
     box-shadow: 4px 4px 0px #000000;
-    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     padding: 0;
-  }
-
-  .exp-nav-btn:hover:not(:disabled) {
-    background: var(--accent-secondary, #22d3ee);
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px #000000;
   }
 
   .exp-nav-btn:active:not(:disabled) {
@@ -865,34 +877,55 @@
 
 @media (max-width: 576px) {
   .exp-intro-img {
-    width: 160px;
-    max-width: 50%;
-    margin: 0.25rem auto 0.75rem;
+    width: 150px;
+    max-width: 48%;
+    margin: 0 auto 0.25rem;
     border: none;
     box-shadow: none;
   }
 
   .exp-right-col {
-    --card-w: 86vw;
+    --card-w: calc(100vw - 2.5rem);
   }
 
   .exp-card {
-    padding: 2.0rem 1.5rem;
+    padding: 1.75rem 1.4rem;
+    min-height: 340px;
     border-width: 3px;
     box-shadow: 6px 6px 0px #000;
   }
 
-  .exp-card:hover {
-    box-shadow: 10px 10px 0px #000;
+  .exp-role {
+    font-size: clamp(1.2rem, 4.8vw, 1.45rem);
+    line-height: 1.2;
+  }
+
+  .exp-company-wrapper {
+    margin-bottom: 0.9rem;
+  }
+
+  .exp-desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .exp-more {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
   }
 
   .exp-title {
-    font-size: 2.8rem;
+    font-size: clamp(2.25rem, 10vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
 
   .exp-title-accent {
-    -webkit-text-stroke: 1.5px #000;
-    text-shadow: 4px 4px 0px #000;
+    display: inline-block;
+    -webkit-text-stroke: 4px #000;
+    paint-order: stroke fill;
+    text-shadow: 3px 3px 0px #000;
   }
 
   .exp-modal {

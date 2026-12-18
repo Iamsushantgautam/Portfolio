@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion as Motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useRef, useState } from 'react'
 import '../styles/ContactSection.css'
 
@@ -8,19 +8,10 @@ function ContactSection() {
     target: containerRef,
     offset: ["start end", "end start"]
   })
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "center center"]
-  })
-
-  // Animation values
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.3, 1])
-  const yOffset = useTransform(scrollYProgress, [0, 1], [40, 0])
-  const headerX = useTransform(scrollYProgress, [0, 1], [-40, 0])
+  const smoothProgress = useSpring(completeProgress, { stiffness: 120, damping: 24, mass: 0.25 })
 
   // Giant background text scroll
-  const xMove = useTransform(completeProgress, [0, 1], [100, -300])
+  const xMove = useTransform(smoothProgress, [0, 1], [100, -300])
 
   const [formState, setFormState] = useState({
     name: '',
@@ -63,7 +54,7 @@ function ContactSection() {
       } else {
         alert('Something went wrong. Please try again.')
       }
-    } catch (error) {
+    } catch {
       alert('Failed to send message. Please check your connection.')
     } finally {
       setIsSubmitting(false)
@@ -76,26 +67,29 @@ function ContactSection() {
         
         {/* Massive Background Scroll Text */}
         <div className="contact-bg-text-container">
-          <motion.span className="contact-bg-text" style={{ x: xMove }}>
+          <Motion.span className="contact-bg-text" style={{ x: xMove }}>
             GET IN TOUCH // SEND A MESSAGE // LET'S COLLABORATE // START A PROJECT //
-          </motion.span>
+          </Motion.span>
         </div>
 
         <div className="contact-inner">
           
           {/* Left Column: Form */}
-          <motion.div 
+          <Motion.div 
             className="contact-left"
-            style={{ opacity, y: yOffset }}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            <motion.div style={{ x: headerX }} className="contact-header">
+            <div className="contact-header">
               <span className="contact-eyebrow">Ready to start?</span>
               <h2 className="contact-title">Lets <span className="contact-title-accent">Talk</span></h2>
-            </motion.div>
+            </div>
 
             <form className="contact-form" onSubmit={handleSubmit}>
               {submitted ? (
-                <motion.div 
+                <Motion.div 
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="contact-success-msg"
@@ -105,7 +99,7 @@ function ContactSection() {
                   <button type="button" onClick={() => setSubmitted(false)} className="contact-reset-btn">
                     Send another message
                   </button>
-                </motion.div>
+                </Motion.div>
               ) : (
                 <>
                   <div className="form-group">
@@ -145,12 +139,15 @@ function ContactSection() {
               )}
             </form>
 
-          </motion.div>
+          </Motion.div>
 
           {/* Right Column: Details & Visual */}
-          <motion.div 
+          <Motion.div 
             className="contact-right"
-            style={{ opacity }}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="contact-info-card theme-cyan">
               <h3 className="contact-info-title">Contact Info</h3>
@@ -175,7 +172,7 @@ function ContactSection() {
                <div className="circle-bg pink"></div>
                <div className="circle-bg cyan"></div>
             </div>
-          </motion.div>
+          </Motion.div>
 
         </div>
       </div>

@@ -234,16 +234,74 @@
 
 @media (max-width: 768px) {
   .about-section {
-    padding: 6rem 5%;
+    padding: 4.5rem 1.25rem;
+  }
+
+  .about-container {
+    gap: 3rem;
+  }
+
+  .about-img-wrapper {
+    max-width: 320px;
+  }
+
+  .about-img-wrapper::before {
+    top: 12px;
+    left: 12px;
+  }
+
+  .about-img-wrapper::after {
+    top: 24px;
+    left: 24px;
+  }
+
+  .about-right {
+    width: 100%;
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .about-heading {
+    align-self: center;
+    text-align: center;
+    margin-bottom: 2.5rem;
   }
 
   .about-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 1.25rem;
+    width: 100%;
   }
 
-  .about-heading {
-    margin-bottom: 3rem;
+  .about-block {
+    background: #ffffff;
+    border: 3px solid #000000;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0px #000000;
+    padding: 1.35rem 1.25rem;
+    text-align: left;
+  }
+
+  .about-label {
+    display: inline-block;
+    background: var(--accent);
+    color: #ffffff;
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0px #000000;
+    border-radius: 6px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.9rem;
+  }
+
+  .about-text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-weight: 500;
+    color: #111111;
   }
 
   .about-decorative-squiggle {
@@ -251,15 +309,24 @@
   }
 
   .about-specialties-list {
-    display: block;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    text-align: left;
   }
 
   .about-specialties-list li {
-    padding-left: 0;
+    padding-left: 1.15rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: #111111;
   }
 
   .about-specialties-list li::before {
-    content: none;
+    content: '•';
+    color: var(--accent);
+    font-weight: 900;
   }
 }

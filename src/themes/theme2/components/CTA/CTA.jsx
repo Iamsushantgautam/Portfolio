@@ -54,7 +54,7 @@ export default function CTA() {
             <span className="theme2-section-eyebrow">LET'S CONNECT</span>
             <h2 className="theme2-cta-title">Have a project in mind?</h2>
             <p className="theme2-cta-desc">
-              Whether you need a full-stack Laravel/MERN application, custom Shopify store development, or RESTful API solutions, I'm always ready to collaborate!
+              Whether you need a full-stack MERN application, custom Shopify store development, or RESTful API solutions, I'm always ready to collaborate!
             </p>
             {!showForm ? (
               <button

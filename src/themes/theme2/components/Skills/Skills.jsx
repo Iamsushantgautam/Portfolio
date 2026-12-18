@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import portfolioData from '../../../../data/portfolio.json';
 import {
   SiReact,
-  SiLaravel,
-  SiPhp,
   SiNodedotjs,
   SiExpress,
   SiMongodb,
@@ -23,10 +21,11 @@ import {
   SiJsonwebtokens,
   SiAuth0,
   SiGmail,
+  SiResend,
   SiPostgresql,
   SiLinux,
 } from 'react-icons/si';
-import { Code2, CheckCircle2 } from 'lucide-react';
+import { Code2, CheckCircle2, MailCheck } from 'lucide-react';
 import './Skills.css';
 
 const siIconMap = {
@@ -39,14 +38,14 @@ const siIconMap = {
   SiTailwindcss: SiTailwindcss,
   SiBootstrap: SiBootstrap,
   SiExpress: SiExpress,
-  SiPhp: SiPhp,
-  SiLaravel: SiLaravel,
   SiPython: SiPython,
   SiMysql: SiMysql,
   SiMongodb: SiMongodb,
   SiJsonwebtokens: SiJsonwebtokens,
   SiAuth0: SiAuth0,
   SiGmail: SiGmail,
+  SiResend: SiResend,
+  MailCheck: MailCheck,
   SiLeetcode: Code2,
   SiPostgresql: SiPostgresql,
   SiLinux: SiLinux,
@@ -66,7 +65,6 @@ export default function Skills() {
   const currentCategory = categories[activeCategoryIndex] || categories[0];
 
   const defaultProgress = [
-    { name: 'Laravel & PHP Development', percentage: 90 },
     { name: 'React.js & Frontend Engineering', percentage: 88 },
     { name: 'Shopify Store Customization & Liquid', percentage: 95 },
     { name: 'Node.js, Express & MongoDB', percentage: 82 },

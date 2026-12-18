@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import portfolioData from '../../../../data/portfolio.json';
 import { ArrowUpRight, Download, Cpu, Activity, Loader2, Check } from 'lucide-react';
-import { SiLaravel, SiReact, SiShopify, SiCanva, SiMongodb, SiMysql } from 'react-icons/si';
+import { SiNodedotjs, SiReact, SiShopify, SiCanva, SiMongodb, SiMysql } from 'react-icons/si';
 import mypic3 from '../../../../assets/mypic3.webp';
 import cvFile from '../../../../assets/SushantCV.pdf';
 import './Hero.css';
@@ -87,8 +87,8 @@ export default function Hero() {
           <div className="theme2-hero-ring-inner"></div>
 
           {/* Floating Tech Stack Badges */}
-          <div className="theme2-float-tech-badge theme2-float-tech-laravel" title="Laravel">
-            <SiLaravel color="#FF2D20" className="theme2-tech-icon-svg" />
+          <div className="theme2-float-tech-badge theme2-float-tech-node" title="Node.js">
+            <SiNodedotjs color="#339933" className="theme2-tech-icon-svg" />
           </div>
 
           <div className="theme2-float-tech-badge theme2-float-tech-react" title="React">
@@ -128,7 +128,7 @@ export default function Hero() {
               <span>FULL STACK STACK</span>
               <Cpu size={12} color="#8B5CF6" />
             </div>
-            <div className="theme2-float-card-title">{personalInfo?.role || 'Laravel, MERN & Shopify'}</div>
+            <div className="theme2-float-card-title">{personalInfo?.role || 'MERN & Shopify'}</div>
             <svg className="theme2-float-wave" viewBox="0 0 100 20" fill="none">
               <path d="M0 10 Q25 0 50 10 T100 10" stroke="#8B5CF6" strokeWidth="2" fill="none" />
             </svg>
@@ -142,7 +142,7 @@ export default function Hero() {
             </div>
             <div className="theme2-float-progress-list">
               <div className="theme2-float-progress-item">
-                <span>LARAVEL & REACT</span>
+                <span>MERN & REACT</span>
                 <span className="theme2-float-dot"></span>
               </div>
               <div className="theme2-float-progress-item">

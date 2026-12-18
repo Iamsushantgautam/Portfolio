@@ -57,12 +57,6 @@
   overflow: hidden;
   border: 4px solid #000;
   box-shadow: 20px 20px 0px #000;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.fiverr-img-frame:hover {
-  transform: translate(-10px, -10px);
-  box-shadow: 30px 30px 0px rgba(29, 191, 115, 0.3);
 }
 
 .fiverr-img {
@@ -125,13 +119,6 @@
   border-radius: 0;
   /* Boxy pop-art style */
   box-shadow: 6px 6px 0px #000;
-  transition: all 0.3s ease;
-}
-
-.fiverr-feature-item:hover {
-  background: #fff;
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0px #000;
 }
 
 .fiverr-feature-item svg {
@@ -159,15 +146,6 @@
   text-decoration: none;
   border: 4px solid #fff;
   box-shadow: 10px 10px 0px #000;
-  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.fiverr-btn:hover {
-  transform: translate(-6px, -6px);
-  box-shadow: 16px 16px 0px #000;
-  background: #fff;
-  color: #000;
-  border-color: #000;
 }
 
 @media (max-width: 1024px) {

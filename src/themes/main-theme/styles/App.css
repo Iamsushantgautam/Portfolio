@@ -116,12 +116,6 @@
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 20px;
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 64, 129, 0.2);
 }
 
 .project-tag {
@@ -155,5 +149,20 @@
     min-width: 88vw;
     height: 380px;
     padding: 1.5rem;
+  }
+}
+
+.section-loader-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(233, 30, 99, 0.15);
+  border-top-color: #e91e63;
+  border-radius: 50%;
+  animation: section-spin 0.75s linear infinite;
+}
+
+@keyframes section-spin {
+  to {
+    transform: rotate(360deg);
   }
 }

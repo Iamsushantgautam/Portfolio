@@ -1,14 +1,15 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion as Motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { ArrowUpRight, Github, Globe } from 'lucide-react'
+import { Github, Globe } from 'lucide-react'
 import '../styles/ProjectsList.css'
 import portfolioData from '../../../data/portfolio.json'
 
-import witcetImg from '../../../assets/Projects/witcet.png'
-import expenseTrackerImg from '../../../assets/Projects/portfolio3-full.png'
+import witcetImg from '../../../assets/Projects/witcet.webp'
+import expenseTrackerImg from '../../../assets/Projects/portfolio3-full.webp'
 import wittoolImg from '../../../assets/Projects/wittool.webp'
-import skillnearImg from '../../../assets/Projects/D-Home.png'
-import pawpertioImg from '../../../assets/Projects/pawpertio.png'
+import skillnearImg from '../../../assets/Projects/D-Home.webp'
+import pawpertioImg from '../../../assets/Projects/pawpertio.webp'
+
 const imgMap = {
   '/assets/Projects/witcet.png': witcetImg,
   '/assets/Projects/portfolio3-full.png': expenseTrackerImg,
@@ -19,37 +20,21 @@ const imgMap = {
 
 function ProjectItem({ project, index }) {
   const isEven = index % 2 !== 0
-  const itemRef = useRef(null)
-
-  const { scrollYProgress } = useScroll({
-    target: itemRef,
-    offset: ["0 1.1", "0.8 1"]
-  })
-
-  const opacity = 1
-  const textX = useTransform(scrollYProgress, [0, 1], [isEven ? 80 : -80, 0])
-  const imageScale = 1
-  const imageRotate = 0
-
-
-  // Background number parallax
-  const bgNumberY = useTransform(scrollYProgress, [0, 1], [100, -100])
 
   return (
-    <motion.div
-      ref={itemRef}
+    <Motion.div
       className={`plist-item ${isEven ? 'reverse' : ''}`}
-      style={{ opacity }}
+      initial={{ opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Individual Project Background Decoration */}
-      <motion.div
-        className="plist-item-bg-decor"
-        style={{ y: bgNumberY }}
-      >
+      <div className="plist-item-bg-decor">
         {project.number}
-      </motion.div>
+      </div>
 
-      <motion.div className="plist-content" style={{ x: textX }}>
+      <div className="plist-content">
         <div className="plist-number-wrap">
           <span>{project.number}</span>
         </div>
@@ -77,13 +62,10 @@ function ProjectItem({ project, index }) {
             )}
           </div>
         )}
-      </motion.div>
+      </div>
 
       <div className="plist-image-wrap">
-        <motion.div
-          className="plist-browser-mockup"
-          style={{ scale: imageScale, rotate: imageRotate }}
-        >
+        <div className="plist-browser-mockup">
           {/* Browser Top Bar */}
           <div className="plist-browser-bar">
             <div className="plist-browser-dots">
@@ -101,52 +83,48 @@ function ProjectItem({ project, index }) {
               src={imgMap[project.img] || project.img}
               alt={project.subtitle}
               className="plist-img"
+              loading="lazy"
+              decoding="async"
             />
           </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.div>
+    </Motion.div>
   )
 }
 
 function ProjectsSection() {
-  const mernHeaderRef = useRef(null)
   const containerRef = useRef(null)
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
   })
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.25 })
 
   // Large background text movement
-  const xLeft = useTransform(scrollYProgress, [0, 1], [-100, 100])
-
-  const { scrollYProgress: mernScroll } = useScroll({
-    target: mernHeaderRef,
-    offset: ["0 1.2", "1 1"]
-  })
-
-  const mernY = useTransform(mernScroll, [0, 1], [0, 0])
-  const mernOpacity = useTransform(mernScroll, [0, 1], [0, 1])
+  const xLeft = useTransform(smoothProgress, [0, 1], [-100, 100])
 
   return (
     <section className="projects-list-section mern-section" ref={containerRef}>
       {/* Giant Background Text */}
       <div className="plist-bg-text-container">
-        <motion.span className="plist-bg-text" style={{ x: xLeft }}>
+        <Motion.span className="plist-bg-text" style={{ x: xLeft }}>
           MERN STACK DEVELOPMENT // FULL STACK // REACT // NODE // MONGO // EXPRESS //
-        </motion.span>
+        </Motion.span>
       </div>
 
       <div className="plist-container">
-        <motion.div
-          ref={mernHeaderRef}
+        <Motion.div
           className="plist-section-header"
-          style={{ y: mernY, opacity: mernOpacity }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="plist-eyebrow">Full-Stack Development</span>
           <h1 className="plist-section-title"> <span className="plist-title-accent">Projects</span></h1>
-        </motion.div>
+        </Motion.div>
 
         {(portfolioData.projects || portfolioData.mernProjects || [])
           .filter(p => p && p.active !== false && p.status !== 'off' && p.status !== 'false')

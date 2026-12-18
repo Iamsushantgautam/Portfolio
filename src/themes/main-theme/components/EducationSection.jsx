@@ -1,8 +1,8 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion as Motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { GraduationCap, BookOpen, School } from 'lucide-react'
 import '../styles/EducationSection.css'
-import eduimg from '../../../assets/mypic3.png'
+import eduimg from '../../../assets/mypic3.webp'
 import portfolioData from '../../../data/portfolio.json'
 
 const iconMap = {
@@ -12,22 +12,15 @@ const iconMap = {
 }
 
 function EducationItem({ item, index }) {
-  const itemRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: itemRef,
-    offset: ['0 1.1', '0.6 1'],
-  })
-
-  const opacity = useTransform(scrollYProgress, [0, 1], [0, 1])
-  const x = useTransform(scrollYProgress, [0, 1], [60, 0])
-
   const IconComponent = iconMap[item.icon] || School
 
   return (
-    <motion.div
-      ref={itemRef}
+    <Motion.div
       className="ed-tl-item"
-      style={{ opacity, x }}
+      initial={{ opacity: 0, x: 32 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, delay: Math.min(index * 0.08, 0.24), ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Icon circle on the line */}
       <div className="ed-tl-icon-col">
@@ -51,7 +44,7 @@ function EducationItem({ item, index }) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </Motion.div>
   )
 }
 
@@ -61,16 +54,17 @@ function EducationSection() {
     target: containerRef,
     offset: ['start end', 'end start'],
   })
-  const bgTextX = useTransform(scrollYProgress, [0, 1], [-100, 100])
-  const imgScrollY = useTransform(scrollYProgress, [0, 1], [60, -60])
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.25 })
+  const bgTextX = useTransform(smoothProgress, [0, 1], [-100, 100])
+  const imgScrollY = useTransform(smoothProgress, [0, 1], [40, -40])
 
   return (
     <section className="ed-section" ref={containerRef}>
       {/* Giant Background Text */}
       <div className="ed-bg-text-container">
-        <motion.span className="ed-bg-text" style={{ x: bgTextX }}>
+        <Motion.span className="ed-bg-text" style={{ x: bgTextX }}>
           EDUCATION // ACADEMICS // LEARNING // COMPUTER SCIENCE // BN CET LUCKNOW //
-        </motion.span>
+        </Motion.span>
       </div>
 
       <div className="ed-container">
@@ -93,20 +87,22 @@ function EducationSection() {
 
           {/* RIGHT: Sticky Image */}
           <div className="ed-image-col">
-            <motion.div
+            <Motion.div
               className="ed-image-wrapper"
-              viewport={{ once: true }}
-              initial={{ y: 50, scale: 0.8, opacity: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              initial={{ y: 36, scale: 0.92, opacity: 0 }}
               whileInView={{ y: 0, scale: 1, opacity: 1 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
-              <motion.img
+              <Motion.img
                 src={eduimg}
                 alt="Sushant Gautam"
                 className="ed-image"
                 style={{ y: imgScrollY }}
+                loading="lazy"
+                decoding="async"
               />
-            </motion.div>
+            </Motion.div>
           </div>
         </div>
       </div>

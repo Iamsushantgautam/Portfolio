@@ -1,9 +1,9 @@
 import { useRef } from 'react'
-import { motion as Motion, useScroll, useTransform } from 'framer-motion'
+import { motion as Motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Github, Chrome, Zap, Database, BarChart3, ShieldCheck, Pin, Layers, FolderOpen } from 'lucide-react'
 import '../styles/ProjectsList.css'
 import portfolioData from '../../../data/portfolio.json'
-import extensionMockup from '../../../assets/utility-tools/witcraper.png'
+import extensionMockup from '../../../assets/utility-tools/witcraper.webp'
 import witpinMockup from '../../../assets/utility-tools/witpin.webp'
 
 const utilityTools = Array.isArray(portfolioData.utilityTools)
@@ -29,34 +29,16 @@ const imgMap = {
 
 function UtilityToolsSection() {
   const sectionRef = useRef(null)
-  const headerRef = useRef(null)
-  const contentRef = useRef(null)
   const activeTools = utilityTools.filter((tool) => tool && tool.active !== false && tool.status !== 'off')
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"]
   })
-
-  const { scrollYProgress: contentScroll } = useScroll({
-    target: contentRef,
-    offset: ["0 1.2", "0.8 1"]
-  })
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.25 })
 
   // Large background text movement
-  const xLeft = useTransform(scrollYProgress, [0, 1], [-200, 200])
-
-  // Content animations
-  const textX = useTransform(contentScroll, [0, 1], [-80, 0])
-  const imageY = useTransform(contentScroll, [0, 1], [150, 0])
-
-  // Header animations
-  const { scrollYProgress: headerScroll } = useScroll({
-    target: headerRef,
-    offset: ["0 1.2", "1 1"]
-  })
-  const headerY = useTransform(headerScroll, [0, 1], [30, 0])
-  const headerOpacity = useTransform(headerScroll, [0, 1], [0, 1])
+  const xLeft = useTransform(smoothProgress, [0, 1], [-180, 180])
 
   return (
     <section className="projects-list-section chrome-section" ref={sectionRef}>
@@ -69,25 +51,31 @@ function UtilityToolsSection() {
 
       <div className="plist-container">
         <Motion.div
-          ref={headerRef}
           className="plist-section-header"
-          style={{ y: headerY, opacity: headerOpacity }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="plist-eyebrow">Productivity Toolkit</span>
           <h1 className="plist-section-title">Utility <span className="plist-title-accent">Tools</span></h1>
         </Motion.div>
 
-        <div ref={contentRef}>
+        <div>
           {activeTools.map((tool, index) => (
             <Motion.div
               key={tool.title}
               className={`plist-item ${index % 2 === 1 ? 'reverse' : ''}`}
+              initial={{ opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Motion.div className="plist-item-bg-decor">
+              <div className="plist-item-bg-decor">
                 {tool.number}
-              </Motion.div>
+              </div>
 
-              <Motion.div className="plist-content" style={{ x: textX }}>
+              <div className="plist-content">
                 <div className="plist-number-wrap">
                   <span>{tool.number}</span>
                 </div>
@@ -125,16 +113,18 @@ function UtilityToolsSection() {
                     </a>
                   )}
                 </div>
-              </Motion.div>
+              </div>
 
               <div className="plist-image-wrap">
-                <Motion.div className="plist-img-frame" style={{ y: imageY }}>
+                <div className="plist-img-frame">
                   <img
                     src={imgMap[tool.img] || tool.img}
                     alt={tool.title}
+                    loading="lazy"
+                    decoding="async"
                     style={{ width: '100%', height: 'auto', display: 'block' }}
                   />
-                </Motion.div>
+                </div>
               </div>
             </Motion.div>
           ))}

@@ -86,23 +86,6 @@
   height: 0;
   background: var(--accent);
   z-index: -1;
-  transition: height 0.2s ease;
-}
-
-.nav-link:hover .nav-link-name::after {
-  height: 50%;
-}
-
-.nav-link:hover .nav-link-name {
-  transform: translateY(-2px);
-}
-
-.nav-link:hover .nav-link-name::after {
-  width: 100%;
-}
-
-.nav-link:hover .nav-link-name {
-  color: var(--accent);
 }
 
 .nav-link-index {
@@ -128,13 +111,6 @@
   border: none;
   border: 3px solid #000;
   box-shadow: 6px 6px 0 var(--accent);
-  transition: all 0.2s ease;
-}
-
-.nav-cta:hover {
-  background: var(--accent);
-  box-shadow: 0px 0px 0 #000;
-  transform: translate(3px, 3px);
 }
 
 /* ── Responsive Mobile ── */

@@ -10,7 +10,7 @@
   background-size: 40px 40px;
   display: flex;
   flex-direction: column;
-  padding: 10rem 5%;
+  padding: 8rem 5% 4.5rem 5%;
   position: relative;
   z-index: 5;
   overflow: visible !important;
@@ -105,7 +105,7 @@
 
 .ed-cards-col {
   flex: 1;
-  padding-bottom: 5rem;
+  padding-bottom: 0;
 }
 
 .ed-image-col {
@@ -122,11 +122,6 @@
   width: 100%;
   max-width: 420px;
   position: relative;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.ed-image-wrapper:hover {
-  transform: translateY(-20px) scale(1.05) rotate(2deg);
 }
 
 .ed-image {
@@ -136,11 +131,6 @@
   filter: drop-shadow(15px 15px 0px rgba(0, 0, 0, 0.85));
   position: relative;
   z-index: 1;
-  transition: filter 0.4s ease;
-}
-
-.ed-image-wrapper:hover .ed-image {
-  filter: drop-shadow(25px 25px 0px rgba(0, 0, 0, 0.95));
 }
 
 .ed-image-wrapper::before {
@@ -156,15 +146,6 @@
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 0;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-              background-color 0.4s ease, 
-              box-shadow 0.4s ease;
-}
-
-.ed-image-wrapper:hover::before {
-  background-color: var(--accent-secondary);
-  box-shadow: 24px 24px 0px #000;
-  transform: translate(-48%, -40%) scale(1.08);
 }
 
 /* ══════════════════════════════════════
@@ -224,9 +205,13 @@
   min-height: 32px;
 }
 
-/* Hide the line after the last item */
+/* Hide the line and bottom gap after the last item */
 .ed-tl-item:last-child .ed-tl-icon-col::after {
   display: none;
+}
+
+.ed-tl-item:last-child .ed-tl-card {
+  margin-bottom: 0;
 }
 
 /* ── Card ── */
@@ -239,18 +224,6 @@
   box-shadow: 8px 8px 0 #000;
   margin-left: 1.4rem;
   margin-bottom: 2.4rem;
-  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-              box-shadow 0.25s ease;
-}
-
-.ed-tl-card:hover {
-  transform: translate(-5px, -5px);
-  box-shadow: 13px 13px 0 #000;
-}
-
-.ed-tl-icon-circle:hover {
-  transform: scale(1.1);
-  box-shadow: 6px 6px 0 #000;
 }
 
 /* ── Card top row ── */
@@ -348,11 +321,14 @@
 @media (max-width: 1024px) {
   .ed-image-col { display: none; }
   .ed-split { gap: 0; }
-  .ed-section { padding: 7rem 5%; }
+  .ed-section {
+    min-height: auto;
+    padding: 5.5rem 5% 3rem 5%;
+  }
 }
 
 @media (max-width: 768px) {
-  .ed-section { padding: 6rem 5%; }
+  .ed-section { padding: 4.5rem 5% 2.5rem 5%; }
   .ed-header { margin-bottom: 3rem; }
 
   .ed-tl-icon-col { width: 52px; }

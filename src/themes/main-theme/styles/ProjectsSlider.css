@@ -92,14 +92,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  transition: transform 0.2s ease;
   cursor: default;
   box-shadow: 10px 10px 0px #000;
-}
-
-.ps-card:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 14px 14px 0px #000;
 }
 
 /* ── Card top row ────────────────────────── */
@@ -134,11 +128,6 @@
   padding: 0.3rem 0.6rem;
   border: 1px solid #000;
   text-transform: uppercase;
-  transition: opacity 0.2s ease;
-}
-
-.ps-live-btn:hover {
-  opacity: 0.8;
 }
 
 /* ── Preview image ───────────────────────── */
@@ -225,12 +214,6 @@
   text-transform: uppercase;
   text-decoration: none;
   margin-top: auto;
-  transition: 0.2s ease;
-}
-
-.ps-cta:hover {
-  background: #000;
-  transform: translateY(-2px);
 }
 
 /* ── Scroll hint ─────────────────────────── */

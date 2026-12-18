@@ -147,14 +147,8 @@
   text-transform: uppercase;
   border: none;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
   box-shadow: 8px 8px 0px var(--accent);
   margin-top: 1rem;
-}
-
-.contact-submit-btn:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 12px 12px 0px var(--accent);
 }
 
 /* ── Success Message Styling ── */
@@ -215,15 +209,7 @@
   letter-spacing: 0.1em;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.2s ease;
   box-shadow: 4px 4px 0px var(--accent);
-}
-
-.contact-reset-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 6px 6px 0px var(--accent);
-  background: var(--accent);
-  color: #fff;
 }
 
 
@@ -296,12 +282,6 @@
   text-decoration: none;
   font-size: 0.9rem;
   text-transform: uppercase;
-  transition: all 0.2s ease;
-}
-
-.social-pill:hover {
-  background: var(--accent);
-  transform: scale(1.05);
 }
 
 .contact-pop-decoration {

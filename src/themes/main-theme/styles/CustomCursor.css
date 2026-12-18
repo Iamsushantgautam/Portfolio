@@ -1,50 +1,46 @@
 .custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 40px;
-  height: 40px;
+  position: relative;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   pointer-events: none;
-  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  mix-blend-mode: normal; /* solid for pop art */
   transform: translate(-50%, -50%);
 }
 
 .cursor-dot {
+  position: relative;
+  z-index: 2;
   width: 8px;
   height: 8px;
   background-color: var(--accent);
   border-radius: 50%;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .cursor-ring {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  z-index: 1;
+  inset: 0;
   border: 2.5px solid #000;
   border-radius: 50%;
-  opacity: 1;
-  transition: all 0.3s ease;
+  background: transparent;
+  transition: transform 0.22s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .custom-cursor.hovered .cursor-ring {
-  width: 60px;
-  height: 60px;
-  background-color: #000;
-  opacity: 1;
-  border: none;
+  transform: scale(1.25);
+  border-color: var(--accent);
+  background-color: rgba(233, 30, 99, 0.08);
 }
 
 .custom-cursor.hovered .cursor-dot {
-  transform: scale(1.5);
-  background-color: #fff;
+  transform: scale(1.2);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
   .custom-cursor {
     display: none;
   }

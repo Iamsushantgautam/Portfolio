@@ -1,32 +1,29 @@
-import { motion as Motion, useScroll, useTransform } from 'framer-motion'
+import { motion as Motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import myImg from '../../../assets/me3.svg'
 import '../styles/AboutSection.css'
-import { RiSearch2Fill } from 'react-icons/ri'
 
 import portfolioData from '../../../data/portfolio.json'
 
-// Custom Scroll Engine component to handle paragraphs and blocks seamlessly
-function ScrollReveal({ children, className, direction = 'up', offset = ["0 1.1", "1 1"] }) {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset })
-
-  const yOffset = direction === 'up' ? [60, 0] : direction === 'down' ? [-60, 0] : [0, 0]
-  const xOffset = direction === 'left' ? [-60, 0] : direction === 'right' ? [60, 0] : [0, 0]
-
-  const opacity = useTransform(scrollYProgress, [0, 1], [0, 1])
-  const y = useTransform(scrollYProgress, [0, 1], yOffset)
-  const x = useTransform(scrollYProgress, [0, 1], xOffset)
+// Lightweight one-shot viewport reveal (avoids continuous per-frame scroll listeners)
+function ScrollReveal({ children, className, direction = 'up' }) {
+  const initialY = direction === 'up' ? 28 : direction === 'down' ? -28 : 0
+  const initialX = direction === 'left' ? -28 : direction === 'right' ? 28 : 0
 
   return (
-    <Motion.div ref={ref} className={className} style={{ opacity, y, x }}>
+    <Motion.div
+      className={className}
+      initial={{ opacity: 0, x: initialX, y: initialY }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    >
       {children}
     </Motion.div>
   )
 }
 
 function AboutSection() {
-  const imageRef = useRef(null)
   const containerRef = useRef(null)
   const about = portfolioData.about || {}
 
@@ -34,13 +31,10 @@ function AboutSection() {
     target: containerRef,
     offset: ["start end", "end start"]
   })
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.25 })
 
   // Large background text movement
-  const xLeft = useTransform(scrollYProgress, [0, 1], [-100, 100])
-
-  const { scrollYProgress: imageScroll } = useScroll({ target: imageRef, offset: ["0 1", "0.7 1"] })
-  const imageScale = useTransform(imageScroll, [0, 1], [0.8, 1])
-  const imageRotate = useTransform(imageScroll, [0, 1], [-5, 0])
+  const xLeft = useTransform(smoothProgress, [0, 1], [-100, 100])
 
   return (
     <section className="about-section" ref={containerRef}>
@@ -54,16 +48,14 @@ function AboutSection() {
 
         {/* Left Column - Image */}
         <Motion.div
-          ref={imageRef}
           className="about-left"
-          style={{ scale: imageScale, rotate: imageRotate }}
-          initial={{ y: 120, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
+          initial={{ y: 40, opacity: 0, scale: 0.95 }}
+          whileInView={{ y: 0, opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="about-img-wrapper">
-            <img src={myImg} alt="About Me" className="about-img" />
+            <img src={myImg} alt="About Me" className="about-img" loading="lazy" decoding="async" />
             <ScrollReveal direction="up" className="about-img-quote script-font">
               Every codebase tells a story,<br />let&apos;s build yours.
             </ScrollReveal>

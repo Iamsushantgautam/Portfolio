@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion as Motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import '../styles/SkillsSection.css'
 import portfolioData from '../../../data/portfolio.json'
@@ -19,22 +19,23 @@ import {
   SiPostgresql,
   SiLinux,
   SiCplusplus,
-  SiPhp,
-  SiLaravel,
   SiHtml5,
   SiCss,
   SiJsonwebtokens,
   SiAuth0,
   SiPostman,
+  SiGmail,
+  SiResend,
 } from 'react-icons/si'
+import { MailCheck } from 'lucide-react'
 import jsIcon from '../../../assets/icons/javascript.svg'
 import reactIcon from '../../../assets/icons/react.svg'
 import nodeIcon from '../../../assets/icons/nodejs.svg'
 
 const iconMap = {
-  jsIcon: <img src={jsIcon} alt="JavaScript" className="custom-skill-icon" />,
-  reactIcon: <img src={reactIcon} alt="React" className="custom-skill-icon" />,
-  nodeIcon: <img src={nodeIcon} alt="Node.js" className="custom-skill-icon" />,
+  jsIcon: <img src={jsIcon} alt="JavaScript" className="custom-skill-icon" loading="lazy" decoding="async" />,
+  reactIcon: <img src={reactIcon} alt="React" className="custom-skill-icon" loading="lazy" decoding="async" />,
+  nodeIcon: <img src={nodeIcon} alt="Node.js" className="custom-skill-icon" loading="lazy" decoding="async" />,
   SiTailwindcss: <SiTailwindcss color="#06B6D4" />,
   SiExpress: <SiExpress color="#000000" />,
   SiPython: <SiPython color="#3776AB" />,
@@ -50,34 +51,24 @@ const iconMap = {
   SiCanva: <SiCanva color="#00C4CC" />,
   SiOpenai: <SiOpenai color="#000000" />,
   SiBootstrap: <SiBootstrap color="#7952B3" />,
-  SiPhp: <SiPhp color="#777BB4" />,
-  SiLaravel: <SiLaravel color="#FF2D20" />,
   SiHtml5: <SiHtml5 color="#E34F26" />,
   SiCss: <SiCss color="#1572B6" />,
   SiJsonwebtokens: <SiJsonwebtokens color="#000000" />,
   SiAuth0: <SiAuth0 color="#EB5424" />,
-  SiPostman: <SiPostman color="#FF6C37" />
+  SiPostman: <SiPostman color="#FF6C37" />,
+  SiGmail: <SiGmail color="#EA4335" />,
+  SiResend: <SiResend color="#000000" />,
+  MailCheck: <MailCheck color="#EA4335" strokeWidth={2.2} />
 }
 
 function SkillRow({ item }) {
-  const rowRef = useRef(null)
-
-  // Tie the row's physical scale and horizontal entry to scroll depth
-  const { scrollYProgress } = useScroll({
-    target: rowRef,
-    offset: ["0 1.1", "1 1"]
-  })
-
-  // Horizontal slide and scale
-  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1])
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.1, 1])
-  const yOffset = useTransform(scrollYProgress, [0, 1], [40, 0])
-
   return (
-    <motion.div
-      ref={rowRef}
+    <Motion.div
       className="skills-row"
-      style={{ scale, opacity, y: yOffset }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Giant Left Column Title */}
       <div className="skills-category-col">
@@ -93,49 +84,43 @@ function SkillRow({ item }) {
           </div>
         ))}
       </div>
-    </motion.div>
+    </Motion.div>
   )
 }
 
 function SkillsSection() {
-  const headerRef = useRef(null)
   const containerRef = useRef(null)
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
   })
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.25 })
 
   // Background Text Horizontal Movement (from right to left)
-  const xMove = useTransform(scrollYProgress, [0, 1], [100, -200])
-
-  const { scrollYProgress: headScroll } = useScroll({
-    target: headerRef,
-    offset: ["0 1.2", "1 1"]
-  })
-
-  const headerOpacity = useTransform(headScroll, [0, 1], [0, 1])
-  const headerY = useTransform(headScroll, [0, 1], [50, 0])
+  const xMove = useTransform(smoothProgress, [0, 1], [100, -200])
 
   return (
     <section className="skills-section" ref={containerRef}>
       {/* Giant Background Text Animation */}
       <div className="skills-bg-text-container">
-        <motion.span className="skills-bg-text" style={{ x: xMove }}>
+        <Motion.span className="skills-bg-text" style={{ x: xMove }}>
           KNOWLEDGE // EXPERIENCE // CAPABILITIES // TOOLKIT // EXPERTISE // POWERED BY AI //
-        </motion.span>
+        </Motion.span>
       </div>
 
       <div className="skills-container">
 
-        {/* Top Eyebrow Tag explicitly tied to scroll progress */}
-        <motion.div
-          ref={headerRef}
+        {/* Top Eyebrow Tag */}
+        <Motion.div
           className="skills-header-label"
-          style={{ opacity: headerOpacity, y: headerY }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           My Stack
-        </motion.div>
+        </Motion.div>
 
         {/* Clean Editorial Table Layout explicitly tied to Hardware Scroll */}
         <div className="skills-table">
